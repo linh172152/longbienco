@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" role="img" aria-label="KETCAU.COM">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0F2942"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="220" fill="url(#g)"/>
+  <!-- Steel truss bridge structural engineering diagram -->
+  <g stroke="#7DD3FC" stroke-width="2.2" fill="none" opacity="0.28">
+    <line x1="20" y1="168" x2="460" y2="168"/>
+    <line x1="60" y1="96" x2="420" y2="96"/>
+    <path d="M20 168L60 96L100 168L140 96L180 168L220 96L260 168L300 96L340 168L380 96L420 168L460 168"/>
+    <path d="M60 96v72M140 96v72M220 96v72M300 96v72M380 96v72"/>
+  </g>
+  <text x="240" y="114" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="38" font-weight="900" fill="#FFFFFF" letter-spacing="2">KETCAU.COM</text>
+  <rect x="165" y="132" width="150" height="3" fill="#38BDF8"/>
+  <text x="240" y="164" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#E0F2FE" letter-spacing="1.2">CỘNG ĐỒNG KẾT CẤU XÂY DỰNG</text>
+</svg>

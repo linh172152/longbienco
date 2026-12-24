@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Architectural Stone White & Graphite Monolith Design Tokens */
+  --color-canvas: #F7F6F3;
+  --color-surface: #FFFFFF;
+  --color-recessed: #EEECE6;
+  --color-obsidian: #0E1116;
+  --color-graphite: #161B22;
+  --color-graphite-hover: #1E252E;
+
+  --color-vermilion: #C41E24;
+  --color-vermilion-hover: #9F161B;
+  --color-vermilion-soft: #FDF2F2;
+  --color-vermilion-border: #F5C2C4;
+
+  --color-ink: #0E1116;
+  --color-ink-secondary: #434B56;
+  --color-ink-muted: #646E7A;
+  --color-on-dark: #F7F6F3;
+  --color-on-dark-muted: #A6B0BD;
+
+  --color-hairline: #DCDAD2;
+  --color-hairline-strong: #B6B3A8;
+  --color-hairline-dark: #28303B;
+
+  --color-success: #166534;
+  --color-success-soft: #F0FDF4;
+  --color-success-border: #BBF7D0;
+
+  /* Unified Be Vietnam Pro typography matching original corporate readability */
+  --font-display: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-canvas: #F7F6F3;
+  --bg-surface: #FFFFFF;
+  --bg-recessed: #EEECE6;
+  --bg-obsidian: #0E1116;
+  --accent-vermilion: #C41E24;
+  --hairline-light: #DCDAD2;
+  --hairline-dark: #28303B;
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slightly larger root scale than old 16px site for crisp executive readability */
+html {
+  scroll-padding-top: 6rem;
+  font-size: 16.25px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural blueprint grid texture for monolith hero/mastheads */
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(14, 17, 22, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 17, 22, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Directional architectural scrim for full-bleed hero imagery */
+.hero-scrim-vertical {
+  background: linear-gradient(
+    to top,
+    rgba(14, 17, 22, 0.92) 0%,
+    rgba(14, 17, 22, 0.62) 48%,
+    rgba(14, 17, 22, 0.38) 100%
+  );
+}
+
+.hero-scrim-horizontal {
+  background: linear-gradient(
+    to right,
+    rgba(14, 17, 22, 0.84) 0%,
+    rgba(14, 17, 22, 0.45) 55%,
+    rgba(14, 17, 22, 0.1) 100%
+  );
+}
+
+/* Accessible focus ring (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--bg-obsidian);
+  color: var(--bg-canvas);
+}
+
+/* Form field primitive */
+.field-input {
+  width: 100%;
+  border: 1px solid var(--hairline-light);
+  background-color: var(--bg-canvas);
+  color: var(--color-ink);
+  padding: 0.75rem 0.95rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition: border-color 180ms var(--ease-architectural), background-color 180ms var(--ease-architectural);
+}
+
+.field-input::placeholder {
+  color: var(--color-ink-muted);
+}
+
+.field-input:focus {
+  border-color: var(--bg-obsidian);
+  background-color: var(--bg-surface);
+  outline: none;
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: var(--accent-vermilion);
+  background-color: var(--color-vermilion-soft);
+}
+
+/* Architectural skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-obsidian);
+  color: var(--bg-canvas);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Seasonal festive animations (Christmas & Tet) */
+@keyframes seasonal-pendulum {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes seasonal-pendulum-slow {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes seasonal-rock-base {
+  0%,
+  100% {
+    transform: rotate(-2.6deg);
+  }
+  50% {
+    transform: rotate(2.6deg);
+  }
+}
+
+@keyframes seasonal-tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes seasonal-wave-arm {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes seasonal-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes seasonal-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px rgba(250, 204, 21, 0.55));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.95));
+  }
+}
+
+.seasonal-pendulum {
+  transform-origin: top center;
+  animation: seasonal-pendulum 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.seasonal-pendulum-slow {
+  transform-origin: top center;
+  animation: seasonal-pendulum-slow 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.seasonal-rock-base {
+  transform-origin: bottom center;
+  animation: seasonal-rock-base 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.seasonal-tree-sway {
+  transform-origin: bottom center;
+  animation: seasonal-tree-sway 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.seasonal-wave-arm {
+  transform-origin: 96px 128px;
+  animation: seasonal-wave-arm 2.6s ease-in-out infinite;
+}
+
+.seasonal-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seasonal-twinkle 2.1s ease-in-out infinite;
+}
+
+.seasonal-glow {
+  animation: seasonal-glow 2.6s ease-in-out infinite;
+}
+
+.seasonal-couplet-cord {
+  background-color: #D97706;
+}
+
+.seasonal-couplet-card {
+  border: 2px solid #F59E0B;
+  background: linear-gradient(180deg, #B91C1C 0%, #991B1B 52%, #7F1D1D 100%);
+  box-shadow: 0 12px 24px -8px rgba(127, 29, 29, 0.55);
+}
+
+.seasonal-couplet-bar {
+  background-color: #FACC15;
+}
+
+.seasonal-couplet-text {
+  color: #FEF08A;
+}
+
+.seasonal-couplet-tassel {
+  background-color: #DC2626;
+}
+
+.header-scroll-transition {
+  transition:
+    transform 380ms var(--ease-architectural),
+    opacity 300ms ease-out;
+}
+
+.route-progress-transition {
+  transition:
+    transform 240ms var(--ease-architectural),
+    opacity 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *:not([class*="seasonal-"]):not(.header-scroll-transition):not(.route-progress-transition),
+  *:not([class*="seasonal-"]):not(.header-scroll-transition):not(.route-progress-transition)::before,
+  *:not([class*="seasonal-"]):not(.header-scroll-transition):not(.route-progress-transition)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

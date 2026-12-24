@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" role="img" aria-label="Sở Quy hoạch – Kiến trúc TP. Hồ Chí Minh">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <pattern id="bp" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#60A5FA" stroke-width="0.7" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="220" fill="url(#g)"/>
+  <rect width="480" height="220" fill="url(#bp)"/>
+  <!-- Architectural compass & blueprint lines -->
+  <g stroke="#93C5FD" stroke-width="1.8" fill="none" opacity="0.26">
+    <circle cx="88" cy="110" r="54"/>
+    <circle cx="88" cy="110" r="34" stroke-dasharray="6 4"/>
+    <line x1="20" y1="110" x2="156" y2="110"/>
+    <line x1="88" y1="42" x2="88" y2="178"/>
+    <path d="M370 180L410 64L450 180M384 140h52"/>
+  </g>
+  <text x="240" y="98" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="0.8">SỞ QUY HOẠCH – KIẾN TRÚC</text>
+  <rect x="170" y="116" width="140" height="3" fill="#60A5FA"/>
+  <text x="240" y="148" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#DBEAFE" letter-spacing="1">TP. HỒ CHÍ MINH</text>
+  <text x="240" y="182" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#93C5FD" letter-spacing="1.4">DEPARTMENT OF PLANNING &amp; ARCHITECTURE</text>
+</svg>

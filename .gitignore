@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment variables (real secrets never committed)
+.env
+.env.local
+.env.*.local
+
+# Runtime local uploads & mutable JSON data
+data/
+public/uploads/
+
+# Logs & caches
+npm-debug.log*
+tsconfig.tsbuildinfo
+coverage/
+.DS_Store
+Thumbs.db

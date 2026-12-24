@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 6 376 386" role="img" aria-label="LONGBIENCO">
+  <!-- Outer Red Architectural L-Prism (faithful geometric vector of original LONGBIENCO mark) -->
+  <polygon
+    points="24,324 200,14 220,46 86,282 256,282 249,268 350,268 380,324"
+    fill="#C41E24"
+    stroke="#0E1116"
+    stroke-width="6.5"
+    stroke-linejoin="miter"
+    stroke-miterlimit="6"
+  />
+
+  <!-- Inner White Chevron L-Bar -->
+  <polygon
+    points="116,254 228,58 248,90 170,228 328,228 340,254"
+    fill="#FFFFFF"
+    stroke="#0E1116"
+    stroke-width="6"
+    stroke-linejoin="miter"
+    stroke-miterlimit="6"
+  />
+
+  <!-- Upper Right White Parallelogram Accent -->
+  <polygon
+    points="210,188 308,188 320,212 222,212"
+    fill="#FFFFFF"
+    stroke="#0E1116"
+    stroke-width="6"
+    stroke-linejoin="miter"
+    stroke-miterlimit="6"
+  />
+
+  <!-- Crisp Vector Wordmark -->
+  <text
+    x="202"
+    y="382"
+    text-anchor="middle"
+    textLength="360"
+    lengthAdjust="spacing"
+    font-family="'Segoe UI', 'Arial Narrow', Arial, sans-serif"
+    font-size="56"
+    font-weight="700"
+    fill="#C41E24"
+  >LONGBIENCO</text>
+</svg>

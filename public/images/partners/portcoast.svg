@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-label="Portcoast">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F7F6F3"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="240" fill="url(#bg)"/>
+  <g stroke="#0E1116" stroke-width="3" fill="none" opacity="0.08">
+    <path d="M470 210V70l85-22M470 95h105M520 210V84M560 95v55"/>
+    <rect x="545" y="150" width="32" height="18" fill="#0E1116"/>
+  </g>
+  <rect x="0" y="0" width="8" height="240" fill="#0E1116"/>
+  <g transform="translate(52, 62)">
+    <rect x="0" y="0" width="116" height="116" fill="#C41E24"/>
+    <path d="M22 44h72M34 28l24-8 24 8" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 70c14-10 26-10 40 0s26 10 40 0" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M18 90c14-10 26-10 40 0s26 10 40 0" stroke="#F5C2C4" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="194" y="120" font-family="'Segoe UI', Arial, sans-serif" font-size="52" font-weight="800" fill="#0E1116" letter-spacing="2">PORTCOAST</text>
+  <path d="M196 142c24-7 48 7 72 0s48 7 72 0s48 7 72 0" stroke="#C41E24" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="196" y="174" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" fill="#434B56" letter-spacing="1.2">PORT &amp; COASTAL ENGINEERING CONSULTANT</text>
+</svg>
