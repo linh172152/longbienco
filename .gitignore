@@ -10,9 +10,9 @@ out/
 .env.local
 .env.*.local
 
-# Runtime local uploads & mutable JSON data
-data/
-public/uploads/
+# Runtime local uploads & mutable JSON data (root-only, never ignore src/data/)
+/data/
+/public/uploads/
 
 # Logs & caches
 npm-debug.log*
