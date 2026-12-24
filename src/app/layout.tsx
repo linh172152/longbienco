@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Be_Vietnam_Pro } from 'next/font/google'
+import { SubtleSeasonalOverlay } from '@/components/seasonal/SubtleSeasonalOverlay'
 import { BRAND_COLORS } from '@/shared/constants/branding'
 import { getPublicSiteUrl } from '@/shared/config/env'
 import { getDictionary } from '@/shared/i18n/dictionaries'
@@ -29,7 +30,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" className={beVietnamPro.variable} suppressHydrationWarning>
-      <body className="min-h-dvh bg-canvas text-ink antialiased">{children}</body>
+      <body className="min-h-dvh bg-canvas text-ink antialiased">
+        {children}
+        <SubtleSeasonalOverlay />
+      </body>
     </html>
   )
 }

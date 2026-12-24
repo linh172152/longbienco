@@ -5,7 +5,6 @@ import { Footer } from '@/components/layout/Footer'
 import { MegaHeader } from '@/components/layout/MegaHeader'
 import { RouteProgressBar } from '@/components/layout/RouteProgressBar'
 import { TopStrip } from '@/components/layout/TopStrip'
-import { SubtleSeasonalOverlay } from '@/components/seasonal/SubtleSeasonalOverlay'
 import {
   getCompanyProfile,
   getFieldsSectionData,
@@ -94,7 +93,6 @@ export default async function LocaleLayout({
       <Footer locale={locale} company={company} fields={fields} />
 
       <FloatingSupportDrawer contacts={supports} labels={t.support} />
-      <SubtleSeasonalOverlay />
     </div>
   )
 }

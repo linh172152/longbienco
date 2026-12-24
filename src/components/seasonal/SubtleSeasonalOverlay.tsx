@@ -1,5 +1,6 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { apiClient } from '@/client/api-client'
 import {
@@ -916,7 +917,32 @@ function TetDecorations({
 /* 4. Public Overlay Loader with Live Cross-Tab & Header Geometry Sync        */
 /* -------------------------------------------------------------------------- */
 
+const SEASONAL_EFFECT_CACHE_KEY = `${SEASONAL_STORAGE_SYNC_KEY}:effect`
+
+function isActiveSeasonalEffect(value: unknown): value is ActiveSeasonalEffect {
+  return value === 'none' || value === 'christmas' || value === 'tet'
+}
+
+function readCachedEffect(): ActiveSeasonalEffect | null {
+  try {
+    const raw = window.sessionStorage.getItem(SEASONAL_EFFECT_CACHE_KEY)
+    return isActiveSeasonalEffect(raw) ? raw : null
+  } catch {
+    return null
+  }
+}
+
+function writeCachedEffect(effect: ActiveSeasonalEffect) {
+  try {
+    window.sessionStorage.setItem(SEASONAL_EFFECT_CACHE_KEY, effect)
+  } catch {
+    // ignore storage quota / privacy mode errors
+  }
+}
+
 export function SubtleSeasonalOverlay() {
+  const pathname = usePathname() || ''
+  const isAdminRoute = pathname.startsWith('/admin')
   const [effect, setEffect] = useState<ActiveSeasonalEffect>('none')
   const [canvasTopOffset, setCanvasTopOffset] = useState(125)
   const [headerDocTop, setHeaderDocTop] = useState(41)
@@ -924,10 +950,16 @@ export function SubtleSeasonalOverlay() {
   useEffect(() => {
     let active = true
 
+    const cached = readCachedEffect()
+    if (cached && cached !== 'none') {
+      setEffect(cached)
+    }
+
     const fetchSeasonal = async () => {
       const res = await apiClient.fetchSeasonalStatus()
       if (active && res.ok) {
         setEffect(res.activeEffect)
+        writeCachedEffect(res.activeEffect)
       }
     }
 
@@ -939,6 +971,16 @@ export function SubtleSeasonalOverlay() {
       }
     }
 
+    const onLocalSync = (event: Event) => {
+      const detail = (event as CustomEvent<unknown>).detail
+      if (isActiveSeasonalEffect(detail)) {
+        setEffect(detail)
+        writeCachedEffect(detail)
+        return
+      }
+      void fetchSeasonal()
+    }
+
     const onVisibilityChange = () => {
       if (!document.hidden) {
         void fetchSeasonal()
@@ -946,24 +988,27 @@ export function SubtleSeasonalOverlay() {
     }
 
     window.addEventListener('storage', onStorage)
+    window.addEventListener(SEASONAL_STORAGE_SYNC_KEY, onLocalSync)
     document.addEventListener('visibilitychange', onVisibilityChange)
     return () => {
       active = false
       window.removeEventListener('storage', onStorage)
+      window.removeEventListener(SEASONAL_STORAGE_SYNC_KEY, onLocalSync)
       document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [])
 
   useEffect(() => {
-    if (effect === 'none') return
+    if (effect === 'none' || isAdminRoute) return
 
     let raf = 0
     const syncOffsets = () => {
       raf = 0
       const header = document.querySelector('header')
-      const topStrip = header?.previousElementSibling as HTMLElement | null
-      const rect = header ? header.getBoundingClientRect() : null
-      const nextCanvas = rect ? Math.max(0, Math.round(rect.bottom)) : 0
+      if (!header) return
+      const topStrip = header.previousElementSibling as HTMLElement | null
+      const rect = header.getBoundingClientRect()
+      const nextCanvas = Math.max(0, Math.round(rect.bottom))
       const nextHeaderTop = topStrip ? Math.max(0, Math.round(topStrip.offsetHeight)) : 0
       setCanvasTopOffset((prev) => (prev === nextCanvas ? prev : nextCanvas))
       setHeaderDocTop((prev) => (prev === nextHeaderTop ? prev : nextHeaderTop))
@@ -973,7 +1018,7 @@ export function SubtleSeasonalOverlay() {
       if (!raf) raf = window.requestAnimationFrame(syncOffsets)
     }
 
-    syncOffsets()
+    scheduleSync()
     window.addEventListener('scroll', scheduleSync, { passive: true })
     window.addEventListener('resize', scheduleSync, { passive: true })
 
@@ -994,8 +1039,11 @@ export function SubtleSeasonalOverlay() {
       headerEl?.removeEventListener('transitionend', scheduleSync)
       ro?.disconnect()
     }
-  }, [effect])
+  }, [effect, isAdminRoute, pathname])
 
+  if (isAdminRoute) {
+    return null
+  }
   if (effect === 'christmas') {
     return <ChristmasDecorations canvasTopOffset={canvasTopOffset} headerDocTop={headerDocTop} />
   }

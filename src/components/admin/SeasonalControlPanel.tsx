@@ -132,6 +132,9 @@ export function SeasonalControlPanel({ labels }: SeasonalControlPanelProps) {
     setFeedback({ kind: 'success', text: labels.seasonalSaveSuccess })
     try {
       window.localStorage.setItem(SEASONAL_STORAGE_SYNC_KEY, String(Date.now()))
+      window.dispatchEvent(
+        new CustomEvent(SEASONAL_STORAGE_SYNC_KEY, { detail: res.activeEffect }),
+      )
     } catch {
       // ignore storage quota / privacy mode errors
     }
