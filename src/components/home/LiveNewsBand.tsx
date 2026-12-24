@@ -15,7 +15,7 @@ interface LiveNewsBandProps {
   locale: Locale
   indexCode?: string
   heading: string
-  sub: string
+  sub?: string
   limit?: number
   showViewAll?: boolean
   fallbackArticles: readonly NewsArticle[]
@@ -96,9 +96,11 @@ export function LiveNewsBand({
           <div>
             {indexCode && <SectionIndex code={indexCode} />}
             <h2 className="font-display mt-4 text-3xl font-bold text-ink sm:text-4xl">{heading}</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-              {sub}
-            </p>
+            {sub && (
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+                {sub}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

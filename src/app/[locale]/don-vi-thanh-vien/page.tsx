@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { SectionRail } from '@/components/layout/SectionRail'
 import { SubPageMasthead } from '@/components/layout/SubPageMasthead'
 import { Icon } from '@/components/ui/Icon'
-import { getCompanyProfile, getMemberUnitsData } from '@/services/corporate.service'
+import { getMemberUnitsData } from '@/services/corporate.service'
 import { ROUTES } from '@/shared/constants/routes'
 import { getDictionary } from '@/shared/i18n/dictionaries'
 import { isLocale, localePath } from '@/shared/i18n/locale'
@@ -29,7 +29,6 @@ export default async function MemberUnitsOverviewPage({
   if (!isLocale(locale)) notFound()
 
   const t = getDictionary(locale)
-  const company = getCompanyProfile(locale)
   const units = getMemberUnitsData(locale)
   const railLinks = units.map((u) => ({
     label: u.title,
@@ -50,14 +49,7 @@ export default async function MemberUnitsOverviewPage({
 
       <div className="mx-auto grid max-w-[1360px] gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-3">
-          <SectionRail
-            heading={t.memberUnits.sectionTitle}
-            links={railLinks}
-            helpHeading={t.fields.sidebarNeedHelp}
-            phone={company.phone}
-            tel={company.tel}
-            email={company.email}
-          />
+          <SectionRail heading={t.memberUnits.sectionTitle} links={railLinks} />
         </div>
 
         <div className="grid content-start gap-5 md:grid-cols-2 lg:col-span-9">

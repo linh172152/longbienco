@@ -80,14 +80,7 @@ export default async function FieldDetailPage({
 
       <div className="mx-auto grid max-w-[1360px] gap-8 px-5 py-9 sm:px-8 sm:py-12 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-3">
-          <SectionRail
-            heading={t.fields.sectionTitle}
-            links={railLinks}
-            helpHeading={t.fields.sidebarNeedHelp}
-            phone={company.phone}
-            tel={company.tel}
-            email={company.email}
-          />
+          <SectionRail heading={t.fields.sectionTitle} links={railLinks} />
         </div>
 
         <div className="space-y-8 lg:col-span-9">

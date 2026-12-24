@@ -12,20 +12,9 @@ export interface RailLink {
 interface SectionRailProps {
   heading: string
   links: readonly RailLink[]
-  helpHeading: string
-  phone: string
-  tel: string
-  email: string
 }
 
-export function SectionRail({
-  heading,
-  links,
-  helpHeading,
-  phone,
-  tel,
-  email,
-}: SectionRailProps) {
+export function SectionRail({ heading, links }: SectionRailProps) {
   const pathname = usePathname()
 
   return (
@@ -67,26 +56,6 @@ export function SectionRail({
             })}
           </ul>
         </nav>
-      </div>
-
-      <div className="mt-5 border border-hairline-dark bg-obsidian p-5 text-on-dark">
-        <p className="font-mono-tech text-[11px] tracking-[0.16em] text-on-dark-muted uppercase">
-          {helpHeading}
-        </p>
-        <a
-          href={`tel:${tel}`}
-          className="mt-3 flex items-center gap-2 font-mono-tech text-lg font-semibold text-on-dark transition hover:text-vermilion"
-        >
-          <Icon name="phone" className="h-4 w-4 text-vermilion" />
-          <span>{phone}</span>
-        </a>
-        <a
-          href={`mailto:${email}`}
-          className="mt-2 flex items-center gap-2 text-xs text-on-dark-muted transition hover:text-on-dark"
-        >
-          <Icon name="mail" className="h-3.5 w-3.5" />
-          <span>{email}</span>
-        </a>
       </div>
     </aside>
   )

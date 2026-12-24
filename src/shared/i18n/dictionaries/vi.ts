@@ -176,8 +176,8 @@ export const viDictionary = {
     activitiesHeading: 'Lĩnh vực hoạt động',
   },
   news: {
-    sectionTitle: 'Tin tức ngành & Chuyên môn',
-    sectionSub: 'Cập nhật diễn biến ngành xây dựng, kiến trúc, hạ tầng và các bài viết chuyên môn chọn lọc.',
+    sectionTitle: 'Tin tức ngành xây dựng',
+    sectionSub: 'Cập nhật nhanh diễn biến ngành xây dựng, kiến trúc, hạ tầng và thị trường bất động sản.',
     viewAll: 'Xem tất cả tin tức',
     publishedOn: 'Đăng ngày',
     allNews: 'Tất cả tin tức',

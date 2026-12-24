@@ -4,7 +4,6 @@ import { MemberUnitDetailView } from '@/components/corporate/MemberUnitDetailVie
 import { SectionRail } from '@/components/layout/SectionRail'
 import { SubPageMasthead } from '@/components/layout/SubPageMasthead'
 import {
-  getCompanyProfile,
   getMemberUnitBySlug,
   getMemberUnitsData,
 } from '@/services/corporate.service'
@@ -42,7 +41,6 @@ export default async function MemberUnitSlugPage({
   if (!unit) notFound()
 
   const t = getDictionary(locale)
-  const company = getCompanyProfile(locale)
   const allUnits = getMemberUnitsData(locale)
   const railLinks = allUnits.map((u) => ({
     label: u.title,
@@ -64,14 +62,7 @@ export default async function MemberUnitSlugPage({
 
       <div className="mx-auto grid max-w-[1360px] gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-3">
-          <SectionRail
-            heading={t.memberUnits.sectionTitle}
-            links={railLinks}
-            helpHeading={t.fields.sidebarNeedHelp}
-            phone={company.phone}
-            tel={company.tel}
-            email={company.email}
-          />
+          <SectionRail heading={t.memberUnits.sectionTitle} links={railLinks} />
         </div>
 
         <div className="lg:col-span-9">

@@ -46,14 +46,7 @@ export default async function OrgChartPage({
 
       <div className="mx-auto grid max-w-[1360px] gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-3">
-          <SectionRail
-            heading={t.about.sectionTitle}
-            links={data.navLinks}
-            helpHeading={t.fields.sidebarNeedHelp}
-            phone={data.company.phone}
-            tel={data.company.tel}
-            email={data.company.email}
-          />
+          <SectionRail heading={t.about.sectionTitle} links={data.navLinks} />
         </div>
 
         <div className="space-y-8 lg:col-span-9">

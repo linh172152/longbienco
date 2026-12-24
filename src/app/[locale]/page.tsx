@@ -34,7 +34,6 @@ export default async function LocaleHomePage({
         indexCode={t.home.sectionIndices.about}
         heading={t.home.about.heading}
         leadSuffix={t.home.about.leadSuffix}
-        quickLinksHeading={t.home.about.quickLinksHeading}
         company={bundle.company}
         criteria={bundle.criteria}
         aboutLinks={bundle.aboutLinks}
@@ -114,7 +113,7 @@ export default async function LocaleHomePage({
         locale={locale}
         indexCode={t.home.sectionIndices.contact}
         company={bundle.company}
-        primarySupport={bundle.supports[0]}
+        showInfoCard={false}
       />
     </>
   )

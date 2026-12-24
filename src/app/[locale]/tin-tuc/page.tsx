@@ -44,7 +44,6 @@ export default async function NewsIndexPage({
       <LiveNewsBand
         locale={locale}
         heading={t.news.liveSectionHeading}
-        sub={t.news.autoUpdatedBadge}
         limit={8}
         showViewAll={false}
         fallbackArticles={archive}

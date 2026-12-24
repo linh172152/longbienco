@@ -7,7 +7,6 @@ interface CorporateManifestoProps {
   indexCode: string
   heading: string
   leadSuffix: string
-  quickLinksHeading: string
   company: CompanyInfo
   criteria: readonly Criterion[]
   aboutLinks: readonly { readonly label: string; readonly href: string }[]
@@ -17,7 +16,6 @@ export function CorporateManifesto({
   indexCode,
   heading,
   leadSuffix,
-  quickLinksHeading,
   company,
   criteria,
   aboutLinks,
@@ -36,11 +34,8 @@ export function CorporateManifesto({
             {company.abbreviation}) {leadSuffix}
           </p>
 
-          <div className="mt-9 border-t border-hairline pt-6">
-            <p className="font-mono-tech text-xs font-semibold tracking-[0.14em] text-ink-muted uppercase">
-              {quickLinksHeading}
-            </p>
-            <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
+          <div className="mt-8">
+            <ul className="divide-y divide-hairline border-y border-hairline">
               {aboutLinks.map((link, idx) => (
                 <li key={link.href}>
                   <Link

@@ -61,35 +61,22 @@ export default async function AboutOverviewPage({
 
       <div className="mx-auto grid max-w-[1360px] gap-8 px-5 py-9 sm:px-8 sm:py-12 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-3">
-          <SectionRail
-            heading={t.about.sectionTitle}
-            links={data.navLinks}
-            helpHeading={t.fields.sidebarNeedHelp}
-            phone={company.phone}
-            tel={company.tel}
-            email={company.email}
-          />
+          <SectionRail heading={t.about.sectionTitle} links={data.navLinks} />
         </div>
 
         <div className="space-y-6 lg:col-span-9">
           {/* I. Introduction */}
           <section className="border border-hairline bg-surface p-5 sm:p-7">
-            <div className="flex flex-wrap items-center gap-5 border-b border-hairline pb-6">
+            <div className="flex flex-wrap items-center gap-5 border-b border-hairline pb-5">
               <img
                 src={company.logo}
                 alt={company.name}
-                className="h-16 w-16 object-contain"
+                className="h-14 w-14 object-contain"
               />
-              <div>
-                <h2 className="font-display text-2xl font-bold text-ink">{t.about.pageIntroHeading}</h2>
-                <p className="font-mono-tech mt-1 text-xs text-ink-muted">{company.legalName}</p>
-              </div>
+              <h2 className="font-display text-2xl font-bold text-ink">{t.about.pageIntroHeading}</h2>
             </div>
-            <p className="mt-6 text-[15px] leading-relaxed text-ink-secondary">
+            <p className="mt-5 text-[15px] leading-relaxed text-ink-secondary">
               {company.historyParagraph}
-            </p>
-            <p className="mt-4 text-[15px] leading-relaxed text-ink-secondary">
-              {t.about.criteriaIntro}
             </p>
           </section>
 

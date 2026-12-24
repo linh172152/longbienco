@@ -185,8 +185,8 @@ export const enDictionary: DeepString<UiDictionary> = {
     activitiesHeading: 'Scope of Activities',
   },
   news: {
-    sectionTitle: 'Industry News & Insights',
-    sectionSub: 'Live architecture, infrastructure, and construction market feeds alongside selected technical articles.',
+    sectionTitle: 'Industry News',
+    sectionSub: 'Live architecture, infrastructure, and construction market updates.',
     viewAll: 'View all news',
     publishedOn: 'Published on',
     allNews: 'All news',

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Icon } from '@/components/ui/Icon'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import type { CompanyInfo, Locale } from '@/shared/types'
 
@@ -38,27 +37,13 @@ export function TopStrip({
   return (
     <div className="relative z-50 border-b border-hairline-dark bg-obsidian text-on-dark">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-5 py-1.5 sm:px-8 lg:px-10">
-        <div className="hidden min-w-0 items-center gap-3 text-xs text-on-dark-muted sm:flex">
-          <span className="whitespace-nowrap font-mono-tech text-xs tracking-[0.12em] uppercase">
+        <div className="flex min-w-0 items-center gap-3 text-on-dark-muted">
+          <span className="truncate font-mono-tech text-[11px] tracking-[0.12em] uppercase sm:text-xs">
             {dateLabel || company.abbreviation}
           </span>
         </div>
 
-        <div className="flex w-full shrink-0 items-center justify-between gap-3 sm:w-auto sm:justify-end sm:gap-6">
-          <a
-            href={`tel:${company.tel}`}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono-tech text-sm font-medium text-on-dark transition hover:text-vermilion"
-          >
-            <Icon name="phone" className="h-3.5 w-3.5 shrink-0 text-vermilion" />
-            <span>{company.phone}</span>
-          </a>
-          <a
-            href={`mailto:${company.email}`}
-            className="hidden items-center gap-1.5 text-sm text-on-dark-muted transition hover:text-on-dark md:inline-flex"
-          >
-            <Icon name="mail" className="h-3.5 w-3.5 text-on-dark-muted" />
-            <span>{company.email}</span>
-          </a>
+        <div className="flex shrink-0 items-center justify-end">
           <LanguageSwitcher
             locale={locale}
             ariaLabel={langSwitchAria}
