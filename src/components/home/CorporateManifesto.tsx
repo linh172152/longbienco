@@ -7,6 +7,7 @@ interface CorporateManifestoProps {
   indexCode: string
   heading: string
   leadSuffix: string
+  viewDetailLabel: string
   company: CompanyInfo
   criteria: readonly Criterion[]
   aboutLinks: readonly { readonly label: string; readonly href: string }[]
@@ -16,6 +17,7 @@ export function CorporateManifesto({
   indexCode,
   heading,
   leadSuffix,
+  viewDetailLabel,
   company,
   criteria,
   aboutLinks,
@@ -30,7 +32,7 @@ export function CorporateManifesto({
             {heading}
           </h2>
           <p className="mt-5 text-base leading-relaxed text-ink-secondary">
-            <strong className="font-semibold text-ink">{company.legalName}</strong> (
+            <strong className="font-bold text-ink">{company.legalName}</strong> (
             {company.abbreviation}) {leadSuffix}
           </p>
 
@@ -40,18 +42,23 @@ export function CorporateManifesto({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex min-h-12 items-center justify-between py-2.5 text-[15px] font-medium text-ink transition hover:text-vermilion"
+                    className="group -mx-3 flex min-h-12 items-center justify-between gap-3 px-3 py-2.5 text-[15px] font-bold text-ink transition hover:bg-recessed hover:text-vermilion"
                   >
-                    <span className="flex items-center gap-3">
-                      <span className="font-mono-tech text-[11px] text-ink-muted">
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="font-mono-tech text-xs font-bold text-ink-muted group-hover:text-vermilion">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span>{link.label}</span>
+                      <span className="truncate">{link.label}</span>
                     </span>
-                    <Icon
-                      name="arrowUpRight"
-                      className="h-4 w-4 text-ink-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-vermilion"
-                    />
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      <span className="translate-x-1 font-mono-tech text-xs font-bold text-vermilion opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                        {viewDetailLabel}
+                      </span>
+                      <Icon
+                        name="arrowUpRight"
+                        className="h-4 w-4 text-ink-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-vermilion"
+                      />
+                    </span>
                   </Link>
                 </li>
               ))}

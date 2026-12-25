@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Architectural Stone White & Graphite Monolith Design Tokens */
+  /* Architectural Stone White & Slate-Navy Monolith Design Tokens */
   --color-canvas: #F7F6F3;
   --color-surface: #FFFFFF;
-  --color-recessed: #EEECE6;
-  --color-obsidian: #0E1116;
-  --color-graphite: #161B22;
-  --color-graphite-hover: #1E252E;
+  --color-recessed: #ECEAE3;
+  --color-obsidian: #182232;
+  --color-graphite: #223047;
+  --color-graphite-hover: #2C3D58;
 
   --color-vermilion: #C41E24;
   --color-vermilion-hover: #9F161B;
   --color-vermilion-soft: #FDF2F2;
   --color-vermilion-border: #F5C2C4;
 
-  --color-ink: #0E1116;
-  --color-ink-secondary: #434B56;
-  --color-ink-muted: #646E7A;
-  --color-on-dark: #F7F6F3;
-  --color-on-dark-muted: #A6B0BD;
+  --color-ink: #121822;
+  --color-ink-secondary: #374151;
+  --color-ink-muted: #525E6E;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #E6ECF5;
 
   --color-hairline: #DCDAD2;
   --color-hairline-strong: #B6B3A8;
-  --color-hairline-dark: #28303B;
+  --color-hairline-dark: #334460;
 
   --color-success: #166534;
   --color-success-soft: #F0FDF4;
@@ -37,11 +37,11 @@
 :root {
   --bg-canvas: #F7F6F3;
   --bg-surface: #FFFFFF;
-  --bg-recessed: #EEECE6;
-  --bg-obsidian: #0E1116;
+  --bg-recessed: #ECEAE3;
+  --bg-obsidian: #182232;
   --accent-vermilion: #C41E24;
   --hairline-light: #DCDAD2;
-  --hairline-dark: #28303B;
+  --hairline-dark: #334460;
   --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -96,18 +96,18 @@ body {
 .hero-scrim-vertical {
   background: linear-gradient(
     to top,
-    rgba(14, 17, 22, 0.92) 0%,
-    rgba(14, 17, 22, 0.62) 48%,
-    rgba(14, 17, 22, 0.38) 100%
+    rgba(24, 34, 50, 0.9) 0%,
+    rgba(24, 34, 50, 0.58) 48%,
+    rgba(24, 34, 50, 0.34) 100%
   );
 }
 
 .hero-scrim-horizontal {
   background: linear-gradient(
     to right,
-    rgba(14, 17, 22, 0.84) 0%,
-    rgba(14, 17, 22, 0.45) 55%,
-    rgba(14, 17, 22, 0.1) 100%
+    rgba(24, 34, 50, 0.82) 0%,
+    rgba(24, 34, 50, 0.42) 55%,
+    rgba(24, 34, 50, 0.08) 100%
   );
 }
 

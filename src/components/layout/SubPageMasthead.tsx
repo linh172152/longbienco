@@ -20,11 +20,11 @@ export function SubPageMasthead({
         <Breadcrumb items={breadcrumbs} tone="dark" />
         <div className="mt-4">
           <SectionIndex code={indexCode} tone="dark" />
-          <h1 className="font-display mt-2 max-w-4xl text-2xl font-bold leading-[1.15] text-on-dark sm:text-3xl lg:text-4xl">
+          <h1 className="font-display mt-2 max-w-4xl text-2xl font-extrabold leading-[1.15] text-on-dark sm:text-3xl lg:text-4xl">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-on-dark-muted sm:text-[15px]">
+            <p className="mt-2.5 max-w-3xl text-sm font-medium leading-relaxed text-on-dark-muted sm:text-[15px]">
               {subtitle}
             </p>
           )}

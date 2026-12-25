@@ -90,9 +90,9 @@ export default async function LocaleLayout({
         {children}
       </main>
 
-      <Footer locale={locale} company={company} fields={fields} />
+      <Footer locale={locale} company={company} fields={fields} supports={supports} />
 
-      <FloatingSupportDrawer contacts={supports} labels={t.support} />
+      <FloatingSupportDrawer locale={locale} contacts={supports} labels={t.support} aiLabels={t.aiChat} />
     </div>
   )
 }

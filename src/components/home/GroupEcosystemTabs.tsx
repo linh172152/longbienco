@@ -18,10 +18,6 @@ interface GroupEcosystemTabsProps {
     readonly tabEnterprises: string
     readonly tabJointVentures: string
     readonly viewAllCta: string
-    readonly directorLabel: string
-    readonly taxCodeLabel: string
-    readonly phoneLabel: string
-    readonly addressLabel: string
     readonly activitiesHeading: string
     readonly enterpriseBadge: string
   }
@@ -65,7 +61,7 @@ export function GroupEcosystemTabs({
           </div>
           <Link
             href={localePath(locale, ROUTES.memberUnits)}
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-ink bg-surface px-5 py-2.5 text-xs font-semibold tracking-[0.08em] text-ink uppercase transition hover:bg-obsidian hover:text-on-dark"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-ink bg-surface px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-ink uppercase transition hover:bg-obsidian hover:text-on-dark"
           >
             <span>{labels.viewAllCta}</span>
             <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
@@ -92,12 +88,12 @@ export function GroupEcosystemTabs({
                 className={`relative flex min-h-12 items-center justify-between gap-3 border-b border-hairline px-5 py-3 text-left transition sm:border-b-0 cursor-pointer ${
                   selected
                     ? 'bg-obsidian text-on-dark'
-                    : 'bg-surface text-ink-secondary hover:bg-canvas hover:text-ink'
+                    : 'bg-surface text-ink hover:bg-recessed'
                 }`}
               >
                 <span className="font-display text-sm font-bold">{tab.label}</span>
                 <span
-                  className={`font-mono-tech text-xs ${
+                  className={`font-mono-tech text-xs font-bold ${
                     selected ? 'text-vermilion' : 'text-ink-muted'
                   }`}
                 >
@@ -114,7 +110,7 @@ export function GroupEcosystemTabs({
           })}
         </div>
 
-        {/* Tab Panel 1: 6 Member Companies */}
+        {/* Tab Panel 1: 6 Member Companies (Names only) */}
         {activeTab === 'group' && groupSection?.companies && (
           <div
             role="tabpanel"
@@ -123,43 +119,19 @@ export function GroupEcosystemTabs({
             className="mt-6 grid gap-px border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3"
           >
             {groupSection.companies.map((company, idx) => (
-              <article key={company.name} className="flex flex-col justify-between bg-surface p-5">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-xs font-medium text-vermilion">
-                      GRP-{String(idx + 1).padStart(2, '0')}
-                    </span>
-                    {company.taxCode && (
-                      <span className="font-mono-tech text-[11px] text-ink-muted">
-                        {labels.taxCodeLabel}: {company.taxCode}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-display mt-3 text-base font-bold leading-snug text-ink">
-                    {company.name}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                    {company.address}
-                  </p>
-                </div>
-
-                <div className="mt-5 space-y-1.5 border-t border-hairline pt-4 text-sm">
-                  <p className="text-ink">
-                    <span className="text-ink-muted">{company.directorTitle}: </span>
-                    <strong className="font-semibold">{company.director}</strong>
-                  </p>
-                  {company.phone && (
-                    <p className="font-mono-tech text-ink-secondary">
-                      {labels.phoneLabel}: {company.phone}
-                    </p>
-                  )}
-                </div>
+              <article key={company.name} className="flex items-start gap-3.5 bg-surface px-5 py-5">
+                <span className="font-mono-tech mt-0.5 text-xs font-bold text-vermilion">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 className="font-display text-base font-bold leading-snug text-ink">
+                  {company.name}
+                </h3>
               </article>
             ))}
           </div>
         )}
 
-        {/* Tab Panel 2: 3 Construction Enterprises */}
+        {/* Tab Panel 2: 3 Construction Enterprises (Names & Scope only) */}
         {activeTab === 'enterprises' && (
           <div
             role="tabpanel"
@@ -167,53 +139,30 @@ export function GroupEcosystemTabs({
             aria-labelledby="ecosystem-tab-enterprises"
             className="mt-6 grid gap-px border border-hairline bg-hairline lg:grid-cols-3"
           >
-            {enterpriseSections.map((section, idx) => {
+            {enterpriseSections.map((section) => {
               const ent = section.enterprise
               if (!ent) return null
               return (
-                <article key={section.slug} className="flex flex-col justify-between bg-surface p-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="border border-hairline bg-canvas px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-ink uppercase">
-                        {labels.enterpriseBadge}
-                      </span>
-                      <span className="font-mono-tech text-xs font-semibold text-vermilion">
-                        XN-0{idx + 1}
-                      </span>
-                    </div>
-                    <h3 className="font-display mt-3 text-lg font-bold text-ink">{section.title}</h3>
-                    <p className="mt-2 text-sm text-ink-secondary">{ent.address}</p>
+                <article key={section.slug} className="flex flex-col bg-surface p-5">
+                  <span className="w-fit border border-hairline bg-canvas px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-ink uppercase">
+                    {labels.enterpriseBadge}
+                  </span>
+                  <h3 className="font-display mt-3 text-lg font-bold text-ink">{section.title}</h3>
 
-                    <p className="font-mono-tech mt-5 text-xs tracking-[0.14em] text-ink-muted uppercase">
-                      {labels.activitiesHeading}
-                    </p>
-                    <ul className="mt-2 space-y-1.5">
-                      {ent.activities.map((activity) => (
-                        <li
-                          key={activity}
-                          className="flex items-start gap-2 text-sm leading-relaxed text-ink-secondary"
-                        >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-vermilion" aria-hidden="true" />
-                          <span>{activity}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4 text-xs">
-                    <span className="text-ink">
-                      <span className="text-ink-muted">{labels.directorLabel}: </span>
-                      <strong>{ent.director}</strong>
-                    </span>
-                    {ent.phone && (
-                      <a
-                        href={`tel:${ent.phone.replace(/\s+/g, '')}`}
-                        className="font-mono-tech font-medium text-vermilion hover:underline"
+                  <p className="font-mono-tech mt-4 text-xs font-bold tracking-[0.14em] text-ink uppercase">
+                    {labels.activitiesHeading}
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {ent.activities.map((activity) => (
+                      <li
+                        key={activity}
+                        className="flex items-start gap-2 text-sm leading-relaxed text-ink-secondary"
                       >
-                        {ent.phone}
-                      </a>
-                    )}
-                  </div>
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-vermilion" aria-hidden="true" />
+                        <span>{activity}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               )
             })}
@@ -230,10 +179,10 @@ export function GroupEcosystemTabs({
           >
             {jointVentureSection.jointVentures.map((name, idx) => (
               <div key={name} className="flex items-start gap-3.5 bg-surface px-5 py-4">
-                <span className="font-mono-tech mt-0.5 text-xs font-medium text-vermilion">
+                <span className="font-mono-tech mt-0.5 text-xs font-bold text-vermilion">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <p className="text-sm font-medium leading-snug text-ink">{name}</p>
+                <p className="text-sm font-semibold leading-snug text-ink">{name}</p>
               </div>
             ))}
           </div>

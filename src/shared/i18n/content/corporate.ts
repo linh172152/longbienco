@@ -15,10 +15,12 @@ const BASE_COMPANY = {
   abbreviation: 'LONGBIENCO',
   phone: '0903 601 957',
   tel: '0903601957',
+  secondaryPhone: '0774 946 497',
+  secondaryTel: '0774946497',
   email: 'longbienxd@gmail.com',
   website: 'www.longbienco.com',
   taxCode: '0303541368',
-  bankAccount: '0251001392508',
+  bankAccount: '',
   foundedYear: 2004,
   logo: STATIC_MEDIA.logoSvg,
 } as const
@@ -27,13 +29,14 @@ export const COMPANY_CONTENT: Readonly<Record<Locale, CompanyInfo>> = {
   vi: {
     ...BASE_COMPANY,
     displayName: 'LONG BIÊN CORPORATION',
-    legalName: 'Công ty Cổ phần Kiến trúc và Xây dựng Long Biên',
-    oldName: 'Công ty cổ phần Xây dựng – Trang trí nội thất và thương mại Long Biên',
-    englishName: 'Long Bien Architecture & Construction Corporation',
+    legalName: 'Công ty TNHH Kiến trúc và Xây dựng Long Biên',
+    oldName:
+      'Công ty Cổ phần Kiến trúc và Xây dựng Long Biên, Công ty cổ phần Xây dựng – Trang trí nội thất và thương mại Long Biên',
+    englishName: 'Long Bien Architecture & Construction Co., Ltd.',
     tagline: 'Thiết kế · Xây dựng · Tư vấn',
     address: '19 Lô D Cư Xá Phú Lâm D, Phường Bình Phú, TP. HCM, Việt Nam',
     bankName: 'Ngân hàng Ngoại thương Bình Tây, TP. Hồ Chí Minh',
-    charterCapital: '100.000.000.000 đồng (Một trăm tỷ đồng)',
+    charterCapital: '10.000.000.000 đồng (Mười tỷ đồng)',
     registration:
       'Giấy chứng nhận đăng ký kinh doanh số 4103002780, ngày 20 tháng 10 năm 2004, đăng ký thay đổi lần 3 ngày 30 tháng 7 năm 2010 do Sở Kế hoạch và Đầu tư Thành phố Hồ Chí Minh cấp',
     hours: 'Thứ 2 – Thứ 7, 7:30 – 17:00',
@@ -43,18 +46,19 @@ export const COMPANY_CONTENT: Readonly<Record<Locale, CompanyInfo>> = {
   en: {
     ...BASE_COMPANY,
     displayName: 'LONG BIEN CORPORATION',
-    legalName: 'Long Bien Architecture & Construction Corporation',
-    oldName: 'Long Bien Construction, Interior Decoration & Trading Joint Stock Company',
-    englishName: 'Long Bien Architecture & Construction Corporation',
+    legalName: 'Long Bien Architecture & Construction Co., Ltd.',
+    oldName:
+      'Long Bien Architecture & Construction Corporation; Long Bien Construction, Interior Decoration & Trading Joint Stock Company',
+    englishName: 'Long Bien Architecture & Construction Co., Ltd.',
     tagline: 'Design · Construction · Consulting',
     address: '19 Lot D, Phu Lam D Residential Area, Binh Phu Ward, Ho Chi Minh City, Vietnam',
     bankName: 'Vietcombank – Binh Tay Branch, Ho Chi Minh City',
-    charterCapital: 'VND 100,000,000,000 (One Hundred Billion VND)',
+    charterCapital: 'VND 10,000,000,000 (Ten Billion VND)',
     registration:
       'Business Registration Certificate No. 4103002780 issued on October 20, 2004 (3rd amendment on July 30, 2010) by the Department of Planning and Investment of Ho Chi Minh City',
     hours: 'Monday – Saturday, 7:30 – 17:00',
     historyParagraph:
-      'Commencing operations in early 2004 with its inaugural construction project at Ho Chi Minh City Open University (97 Vo Van Tan Street, District 3), Long Bien Corporation has steadily earned investor trust in architectural design, civil construction, and technical consulting.',
+      'Commencing operations in early 2004 with its inaugural construction project at Ho Chi Minh City Open University (97 Vo Van Tan Street, District 3), Long Bien has steadily earned investor trust in architectural design, civil construction, and technical consulting.',
   },
 }
 
@@ -165,9 +169,17 @@ export const BOARD_MEMBERS: Readonly<Record<Locale, readonly Person[]>> = {
     {
       title: 'Ông',
       name: 'ĐỖ QUANG ÁNH',
-      role: 'Chủ tịch Hội đồng quản trị',
+      role: 'Chủ tịch Hội đồng quản trị kiêm Giám đốc',
       lines: [],
       phone: BASE_COMPANY.phone,
+      email: BASE_COMPANY.email,
+    },
+    {
+      title: 'Ông',
+      name: 'NGUYỄN QUỐC KIỆT',
+      role: 'Phó Giám đốc',
+      lines: [],
+      phone: BASE_COMPANY.secondaryPhone,
       email: BASE_COMPANY.email,
     },
   ],
@@ -175,9 +187,17 @@ export const BOARD_MEMBERS: Readonly<Record<Locale, readonly Person[]>> = {
     {
       title: 'Mr.',
       name: 'DO QUANG ANH',
-      role: 'Chairman of the Board of Directors',
+      role: 'Chairman of the Board & Director',
       lines: [],
       phone: BASE_COMPANY.phone,
+      email: BASE_COMPANY.email,
+    },
+    {
+      title: 'Mr.',
+      name: 'NGUYEN QUOC KIET',
+      role: 'Deputy Director',
+      lines: [],
+      phone: BASE_COMPANY.secondaryPhone,
       email: BASE_COMPANY.email,
     },
   ],
@@ -188,9 +208,17 @@ export const KEY_STAFF: Readonly<Record<Locale, readonly Person[]>> = {
     {
       title: 'Ông',
       name: 'ĐỖ QUANG ÁNH',
-      role: 'Tổng Giám đốc',
+      role: 'Chủ tịch HĐQT kiêm Giám đốc',
       lines: ['Chuyên ngành Xây dựng dân dụng và Công nghiệp'],
       phone: BASE_COMPANY.phone,
+      email: BASE_COMPANY.email,
+    },
+    {
+      title: 'Kỹ sư',
+      name: 'NGUYỄN QUỐC KIỆT',
+      role: 'Phó Giám đốc · Kỹ sư xây dựng',
+      lines: ['Chuyên ngành Xây dựng dân dụng và Công nghiệp'],
+      phone: BASE_COMPANY.secondaryPhone,
       email: BASE_COMPANY.email,
     },
     {
@@ -204,12 +232,6 @@ export const KEY_STAFF: Readonly<Record<Locale, readonly Person[]>> = {
       name: 'LÊ VĂN TRẦM',
       role: 'Kỹ sư phòng cháy chữa cháy',
       lines: ['Chuyên ngành Phòng cháy chữa cháy và Cứu nạn cứu hộ'],
-    },
-    {
-      title: 'Kỹ sư',
-      name: 'NGUYỄN QUỐC KIỆT',
-      role: 'Kỹ sư xây dựng',
-      lines: ['Chuyên ngành Xây dựng dân dụng và Công nghiệp'],
     },
     {
       title: 'Kỹ sư',
@@ -258,9 +280,17 @@ export const KEY_STAFF: Readonly<Record<Locale, readonly Person[]>> = {
     {
       title: 'Mr.',
       name: 'DO QUANG ANH',
-      role: 'General Director',
+      role: 'Chairman & Director',
       lines: ['Civil & Industrial Construction'],
       phone: BASE_COMPANY.phone,
+      email: BASE_COMPANY.email,
+    },
+    {
+      title: 'Eng.',
+      name: 'NGUYEN QUOC KIET',
+      role: 'Deputy Director · Civil Engineer',
+      lines: ['Civil & Industrial Construction'],
+      phone: BASE_COMPANY.secondaryPhone,
       email: BASE_COMPANY.email,
     },
     {
@@ -274,12 +304,6 @@ export const KEY_STAFF: Readonly<Record<Locale, readonly Person[]>> = {
       name: 'LE VAN TRAM',
       role: 'Fire Protection Engineer',
       lines: ['Fire Protection & Rescue Engineering'],
-    },
-    {
-      title: 'Eng.',
-      name: 'NGUYEN QUOC KIET',
-      role: 'Civil Engineer',
-      lines: ['Civil & Industrial Construction'],
     },
     {
       title: 'Eng.',
@@ -401,18 +425,32 @@ export const SUPPORT_CONTACTS: Readonly<Record<Locale, readonly SupportContact[]
   vi: [
     {
       name: 'Ông Đỗ Quang Ánh',
-      role: 'Chủ tịch HĐQT · Tổng Giám đốc',
+      role: 'Chủ tịch HĐQT kiêm Giám đốc',
       phone: BASE_COMPANY.phone,
       tel: BASE_COMPANY.tel,
+      email: BASE_COMPANY.email,
+    },
+    {
+      name: 'Ông Nguyễn Quốc Kiệt',
+      role: 'Phó Giám đốc',
+      phone: BASE_COMPANY.secondaryPhone,
+      tel: BASE_COMPANY.secondaryTel,
       email: BASE_COMPANY.email,
     },
   ],
   en: [
     {
       name: 'Mr. Do Quang Anh',
-      role: 'Chairman · General Director',
+      role: 'Chairman & Director',
       phone: BASE_COMPANY.phone,
       tel: BASE_COMPANY.tel,
+      email: BASE_COMPANY.email,
+    },
+    {
+      name: 'Mr. Nguyen Quoc Kiet',
+      role: 'Deputy Director',
+      phone: BASE_COMPANY.secondaryPhone,
+      tel: BASE_COMPANY.secondaryTel,
       email: BASE_COMPANY.email,
     },
   ],

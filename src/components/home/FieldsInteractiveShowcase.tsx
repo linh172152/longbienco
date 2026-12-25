@@ -43,16 +43,16 @@ export function FieldsInteractiveShowcase({
         <div className="flex flex-col justify-between gap-5 border-b border-hairline-dark pb-7 lg:flex-row lg:items-end">
           <div>
             <SectionIndex code={indexCode} tone="dark" />
-            <h2 className="font-display mt-4 text-3xl font-bold text-on-dark sm:text-4xl">
+            <h2 className="font-display mt-4 text-3xl font-extrabold text-on-dark sm:text-4xl">
               {heading}
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-on-dark-muted sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-on-dark-muted sm:text-base">
               {sub}
             </p>
           </div>
           <Link
             href={localePath(locale, ROUTES.fields)}
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-hairline-dark bg-graphite px-5 py-2.5 text-xs font-semibold tracking-[0.08em] text-on-dark uppercase transition hover:border-vermilion hover:bg-vermilion"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-on-dark/30 bg-graphite px-5 py-2.5 text-xs font-bold tracking-[0.08em] text-on-dark uppercase transition hover:border-vermilion hover:bg-vermilion"
           >
             <span>{viewAllLabel}</span>
             <Icon name="arrowRight" className="h-3.5 w-3.5" />
@@ -61,7 +61,7 @@ export function FieldsInteractiveShowcase({
 
         {/* Desktop Interactive 12-Col Architectural Showcase */}
         <div className="mt-10 hidden lg:grid lg:grid-cols-12 lg:gap-10">
-          {/* Left 5 cols: Numbered Interactive Discipline Index */}
+          {/* Left 5 cols: Bold Discipline Index with Background Shift for Active Item */}
           <div className="lg:col-span-5">
             <ul className="divide-y divide-hairline-dark border-y border-hairline-dark">
               {fields.map((field, idx) => {
@@ -74,25 +74,29 @@ export function FieldsInteractiveShowcase({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onFocus={() => setSelectedIndex(idx)}
                       onClick={() => setSelectedIndex(idx)}
-                      className={`group flex w-full items-start justify-between gap-3 border-l-2 px-4 py-3.5 text-left transition cursor-pointer ${
+                      className={`group flex w-full items-start justify-between gap-3 border-l-4 px-4 py-3.5 text-left transition cursor-pointer ${
                         isSelected
-                          ? 'border-vermilion bg-graphite text-on-dark'
-                          : 'border-transparent text-on-dark-muted hover:bg-graphite/60 hover:text-on-dark'
+                          ? 'border-vermilion bg-surface text-ink'
+                          : 'border-transparent bg-transparent text-on-dark hover:bg-graphite'
                       }`}
                     >
                       <div className="flex items-start gap-3">
                         <span
-                          className={`font-mono-tech mt-0.5 text-xs font-medium ${
+                          className={`font-mono-tech mt-0.5 text-xs font-bold ${
                             isSelected ? 'text-vermilion' : 'text-on-dark-muted'
                           }`}
                         >
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <div>
-                          <p className="font-display text-base font-semibold leading-snug">
+                          <p className="font-display text-base font-bold leading-snug">
                             {field.name}
                           </p>
-                          <p className="mt-1 line-clamp-1 text-xs leading-relaxed text-on-dark-muted">
+                          <p
+                            className={`mt-1 line-clamp-1 text-xs leading-relaxed ${
+                              isSelected ? 'text-ink-secondary' : 'text-on-dark-muted'
+                            }`}
+                          >
                             {field.desc}
                           </p>
                         </div>
@@ -102,7 +106,7 @@ export function FieldsInteractiveShowcase({
                         className={`mt-1 h-4 w-4 shrink-0 transition ${
                           isSelected
                             ? 'translate-x-0.5 text-vermilion'
-                            : 'text-on-dark-muted/50 group-hover:text-on-dark'
+                            : 'text-on-dark-muted group-hover:text-on-dark'
                         }`}
                       />
                     </button>
@@ -124,19 +128,21 @@ export function FieldsInteractiveShowcase({
 
             <div className="flex flex-1 flex-col justify-between p-6">
               <div>
-                <h3 className="font-display text-xl font-bold text-on-dark">{activeField.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-on-dark-muted">
+                <h3 className="font-display text-xl font-extrabold text-on-dark">
+                  {activeField.name}
+                </h3>
+                <p className="mt-2 text-sm font-medium leading-relaxed text-on-dark-muted">
                   {activeField.desc}
                 </p>
 
-                <p className="font-mono-tech mt-4 text-[11px] tracking-[0.14em] text-vermilion uppercase">
+                <p className="font-mono-tech mt-4 text-xs font-bold tracking-[0.14em] text-on-dark uppercase">
                   {keyScopeLabel}
                 </p>
                 <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
                   {activeField.points.slice(0, 6).map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-on-dark"
+                      className="flex items-start gap-2 text-xs font-medium leading-relaxed text-on-dark"
                     >
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-vermilion" aria-hidden="true" />
                       <span>{point}</span>
@@ -148,7 +154,7 @@ export function FieldsInteractiveShowcase({
               <div className="mt-5 border-t border-hairline-dark pt-4">
                 <Link
                   href={localePath(locale, `${ROUTES.fields}/${activeField.slug}`)}
-                  className="inline-flex min-h-10 items-center gap-2 bg-vermilion px-5 py-2 text-xs font-semibold tracking-[0.06em] text-surface uppercase transition hover:bg-vermilion-hover"
+                  className="inline-flex min-h-10 items-center gap-2 bg-vermilion px-5 py-2 text-xs font-bold tracking-[0.06em] text-surface uppercase transition hover:bg-vermilion-hover"
                 >
                   <span>{viewDetailLabel}</span>
                   <Icon name="arrowUpRight" className="h-4 w-4" />
@@ -172,18 +178,20 @@ export function FieldsInteractiveShowcase({
                   alt={field.name}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 bg-obsidian/90 px-2.5 py-1 font-mono-tech text-[11px] text-on-dark">
+                <span className="absolute left-3 top-3 bg-obsidian/90 px-2.5 py-1 font-mono-tech text-xs font-bold text-on-dark">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-on-dark">{field.name}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-on-dark-muted">{field.desc}</p>
+                  <h3 className="font-display text-lg font-extrabold text-on-dark">{field.name}</h3>
+                  <p className="mt-2 text-xs font-medium leading-relaxed text-on-dark-muted">
+                    {field.desc}
+                  </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-vermilion">
+                <span className="mt-4 inline-flex items-center gap-1.5 font-mono-tech text-xs font-bold text-on-dark group-hover:text-vermilion">
                   <span>{viewDetailLabel}</span>
-                  <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
+                  <Icon name="arrowUpRight" className="h-3.5 w-3.5 text-vermilion" />
                 </span>
               </div>
             </Link>

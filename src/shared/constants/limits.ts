@@ -8,6 +8,11 @@ export const LIMITS = {
 
   contactRateWindowMs: 10 * 60 * 1000, // 10 minutes
   contactMaxRequests: 5,
+  chatRateWindowMs: 10 * 60 * 1000, // 10 minutes
+  chatMaxRequests: 25,
+  chatMaxMessageLength: 1000,
+  chatMaxHistoryMessages: 10,
+  chatTimeoutMs: 25000,
   rateStoreMaxEntries: 500,
 
   galleryMaxUploadBytes: 5 * 1024 * 1024, // 5MB

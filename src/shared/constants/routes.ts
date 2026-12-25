@@ -14,6 +14,7 @@ export const ROUTES = {
 
 export const API_ROUTES = {
   contact: '/api/contact',
+  chat: '/api/chat',
   news: '/api/news',
   gallery: '/api/gallery',
   galleryItem: (id: string) => `/api/gallery/${encodeURIComponent(id)}`,

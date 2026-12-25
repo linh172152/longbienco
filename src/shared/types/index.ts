@@ -20,6 +20,8 @@ export interface CompanyInfo {
   readonly address: string
   readonly phone: string
   readonly tel: string
+  readonly secondaryPhone: string
+  readonly secondaryTel: string
   readonly email: string
   readonly website: string
   readonly taxCode: string
@@ -202,6 +204,13 @@ export interface SeasonalStatusPayload {
   readonly schedule: SeasonalScheduleSummary
 }
 
+export type ChatRole = 'user' | 'assistant'
+
+export interface ChatMessageItem {
+  readonly role: ChatRole
+  readonly content: string
+}
+
 export type ApiErrorCode =
   | 'INVALID_JSON'
   | 'VALIDATION_ERROR'
@@ -212,6 +221,8 @@ export type ApiErrorCode =
   | 'FORBIDDEN_OPERATION'
   | 'MAIL_NOT_CONFIGURED'
   | 'MAIL_DELIVERY_FAILED'
+  | 'AI_NOT_CONFIGURED'
+  | 'AI_PROVIDER_ERROR'
   | 'INTERNAL_ERROR'
 
 export interface ApiErrorResponse {

@@ -1,15 +1,15 @@
 export const BRAND_COLORS = {
-  themeColor: '#0E1116',
+  themeColor: '#182232',
   canvas: '#F7F6F3',
   surface: '#FFFFFF',
-  recessed: '#EEECE6',
-  obsidian: '#0E1116',
-  graphite: '#161B22',
+  recessed: '#ECEAE3',
+  obsidian: '#182232',
+  graphite: '#223047',
   vermilion: '#C41E24',
   vermilionHover: '#9F161B',
-  ink: '#0E1116',
-  inkSecondary: '#434B56',
-  inkMuted: '#646E7A',
+  ink: '#121822',
+  inkSecondary: '#374151',
+  inkMuted: '#525E6E',
   hairline: '#DCDAD2',
   // Subtle seasonal canvas particle colors (only rendered when admin enables seasonal mode)
   seasonalSnowFill: 'rgba(255, 255, 255, 0.72)',
@@ -30,6 +30,7 @@ export const EXTERNAL_SERVICES = {
   unsplashBaseUrl: 'https://images.unsplash.com',
   resendApiUrl: 'https://api.resend.com/emails',
   googleMapsBaseUrl: 'https://www.google.com/maps',
+  geminiApiBaseUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
 } as const
 
 export const STATIC_MEDIA = {

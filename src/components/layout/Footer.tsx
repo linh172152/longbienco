@@ -3,15 +3,16 @@ import { Icon } from '@/components/ui/Icon'
 import { ROUTES } from '@/shared/constants/routes'
 import { getDictionary } from '@/shared/i18n/dictionaries'
 import { localePath } from '@/shared/i18n/locale'
-import type { CompanyInfo, Field, Locale } from '@/shared/types'
+import type { CompanyInfo, Field, Locale, SupportContact } from '@/shared/types'
 
 interface FooterProps {
   locale: Locale
   company: CompanyInfo
   fields: readonly Field[]
+  supports: readonly SupportContact[]
 }
 
-export function Footer({ locale, company, fields }: FooterProps) {
+export function Footer({ locale, company, fields, supports }: FooterProps) {
   const t = getDictionary(locale)
 
   const quickLinks = [
@@ -53,7 +54,7 @@ export function Footer({ locale, company, fields }: FooterProps) {
 
           {/* Column 2: Quick Links */}
           <nav aria-label={t.nav.footerMenuAria} className="lg:col-span-3">
-            <h2 className="font-mono-tech text-xs font-medium tracking-[0.16em] text-on-dark-muted uppercase">
+            <h2 className="font-mono-tech text-xs font-bold tracking-[0.16em] text-on-dark uppercase">
               {t.footer.quickLinksHeading}
             </h2>
             <ul className="mt-5 space-y-2.5 text-sm">
@@ -61,7 +62,7 @@ export function Footer({ locale, company, fields }: FooterProps) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-on-dark-muted transition hover:text-on-dark"
+                    className="font-medium text-on-dark-muted transition hover:text-on-dark"
                   >
                     {item.label}
                   </Link>
@@ -72,7 +73,7 @@ export function Footer({ locale, company, fields }: FooterProps) {
 
           {/* Column 3: 6 Core Fields */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono-tech text-xs font-medium tracking-[0.16em] text-on-dark-muted uppercase">
+            <h2 className="font-mono-tech text-xs font-bold tracking-[0.16em] text-on-dark uppercase">
               {t.footer.fieldsHeading}
             </h2>
             <ul className="mt-5 space-y-2.5 text-sm">
@@ -80,7 +81,7 @@ export function Footer({ locale, company, fields }: FooterProps) {
                 <li key={field.slug}>
                   <Link
                     href={localePath(locale, `${ROUTES.fields}/${field.slug}`)}
-                    className="text-on-dark-muted transition hover:text-on-dark"
+                    className="font-medium text-on-dark-muted transition hover:text-on-dark"
                   >
                     {field.name}
                   </Link>
@@ -91,35 +92,40 @@ export function Footer({ locale, company, fields }: FooterProps) {
 
           {/* Column 4: Headquarters */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono-tech text-xs font-medium tracking-[0.16em] text-on-dark-muted uppercase">
+            <h2 className="font-mono-tech text-xs font-bold tracking-[0.16em] text-on-dark uppercase">
               {t.footer.contactHeading}
             </h2>
             <ul className="mt-5 space-y-3.5 text-sm text-on-dark-muted">
               <li className="flex items-start gap-2.5">
                 <Icon name="mapPin" className="mt-1 h-4 w-4 shrink-0 text-vermilion" />
-                <span className="leading-relaxed">{company.address}</span>
+                <span className="leading-relaxed text-on-dark">{company.address}</span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Icon name="phone" className="h-4 w-4 shrink-0 text-vermilion" />
-                <a
-                  href={`tel:${company.tel}`}
-                  className="font-mono-tech font-medium text-on-dark transition hover:text-vermilion"
-                >
-                  {company.phone}
-                </a>
-              </li>
+              {supports.map((person) => (
+                <li key={person.tel} className="flex items-start gap-2.5">
+                  <Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-vermilion" />
+                  <div className="flex flex-col leading-snug">
+                    <a
+                      href={`tel:${person.tel}`}
+                      className="font-mono-tech font-bold text-on-dark transition hover:text-vermilion"
+                    >
+                      {person.phone}
+                    </a>
+                    <span className="text-xs text-on-dark-muted">{person.name}</span>
+                  </div>
+                </li>
+              ))}
               <li className="flex items-center gap-2.5">
                 <Icon name="mail" className="h-4 w-4 shrink-0 text-vermilion" />
                 <a
                   href={`mailto:${company.email}`}
-                  className="transition hover:text-on-dark"
+                  className="font-medium text-on-dark transition hover:text-vermilion"
                 >
                   {company.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Icon name="clock" className="h-4 w-4 shrink-0 text-on-dark-muted" />
-                <span>{company.hours}</span>
+                <span className="text-on-dark-muted">{company.hours}</span>
               </li>
             </ul>
           </div>

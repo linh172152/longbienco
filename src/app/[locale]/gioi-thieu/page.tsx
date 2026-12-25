@@ -30,7 +30,9 @@ export default async function AboutOverviewPage({
 
   const t = getDictionary(locale)
   const data = getAboutSectionData(locale)
-  const { company } = data
+  const { company, supports } = data
+
+  const phoneDisplay = supports.map((person) => `${person.phone} (${person.name})`).join(' · ')
 
   const profileRows = [
     { label: t.about.profileLabels.legalName, value: company.legalName, strong: true },
@@ -38,11 +40,11 @@ export default async function AboutOverviewPage({
     { label: t.about.profileLabels.englishName, value: company.englishName },
     { label: t.about.profileLabels.abbreviation, value: company.abbreviation, mono: true },
     { label: t.about.profileLabels.address, value: company.address },
-    { label: t.about.profileLabels.phone, value: company.phone, mono: true },
+    { label: t.about.profileLabels.phone, value: phoneDisplay, mono: true },
     { label: t.about.profileLabels.email, value: company.email },
     { label: t.about.profileLabels.website, value: company.website, mono: true },
     { label: t.about.profileLabels.taxCode, value: company.taxCode, mono: true },
-    { label: t.about.profileLabels.bank, value: `${company.bankAccount} — ${company.bankName}` },
+    { label: t.about.profileLabels.bank, value: company.bankName },
     { label: t.about.profileLabels.capital, value: company.charterCapital, strong: true },
     { label: t.about.profileLabels.registration, value: company.registration },
   ]
@@ -86,7 +88,7 @@ export default async function AboutOverviewPage({
             <dl className="mt-6 divide-y divide-hairline border-y border-hairline">
               {profileRows.map((row) => (
                 <div key={row.label} className="grid gap-1.5 py-3.5 sm:grid-cols-12 sm:gap-4">
-                  <dt className="text-xs font-semibold tracking-wider text-ink-muted uppercase sm:col-span-4">
+                  <dt className="text-xs font-bold tracking-wider text-ink uppercase sm:col-span-4">
                     {row.label}
                   </dt>
                   <dd

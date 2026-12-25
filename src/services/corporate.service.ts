@@ -30,6 +30,7 @@ export function getHomeCorporateBundle(locale: Locale) {
 export function getAboutSectionData(locale: Locale) {
   return {
     company: corporateRepository.getCompany(locale),
+    supports: corporateRepository.getSupports(locale),
     criteria: corporateRepository.getCriteria(locale),
     orgUnits: corporateRepository.getOrgUnits(locale),
     boardMembers: corporateRepository.getBoardMembers(locale),
@@ -49,6 +50,7 @@ export function getFieldsSectionData(locale: Locale) {
     workSteps: corporateRepository.getWorkSteps(locale),
     pcccEquipment: corporateRepository.getPcccEquipment(locale),
     company: corporateRepository.getCompany(locale),
+    supports: corporateRepository.getSupports(locale),
   }
 }
 

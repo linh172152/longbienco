@@ -22,13 +22,13 @@ export function Breadcrumb({ items, tone = 'dark' }: BreadcrumbProps) {
             {idx > 0 && (
               <Icon
                 name="chevronRight"
-                className={`h-3 w-3 ${isDark ? 'text-on-dark-muted/60' : 'text-ink-muted'}`}
+                className={`h-3 w-3 ${isDark ? 'text-on-dark-muted' : 'text-ink-muted'}`}
               />
             )}
             {item.href && !isLast ? (
               <Link
                 href={item.href}
-                className={`transition ${
+                className={`font-medium transition ${
                   isDark
                     ? 'text-on-dark-muted hover:text-on-dark'
                     : 'text-ink-muted hover:text-ink'
@@ -37,7 +37,7 @@ export function Breadcrumb({ items, tone = 'dark' }: BreadcrumbProps) {
                 {item.label}
               </Link>
             ) : (
-              <span className={isDark ? 'font-medium text-on-dark' : 'font-medium text-ink'}>
+              <span className={isDark ? 'font-bold text-on-dark' : 'font-bold text-ink'}>
                 {item.label}
               </span>
             )}

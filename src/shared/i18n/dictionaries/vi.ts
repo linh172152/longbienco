@@ -2,7 +2,7 @@ export const viDictionary = {
   meta: {
     siteTitle: 'Long Biên Corporation | Thiết kế – Xây dựng – Tư vấn tại TP. Hồ Chí Minh',
     siteDescription:
-      'Công ty Cổ phần Kiến trúc và Xây dựng Long Biên (LONGBIENCO) – kiến trúc, xây dựng, cơ điện, PCCC, trang trí nội – ngoại thất, tư vấn xây dựng tại TP. Hồ Chí Minh.',
+      'Công ty TNHH Kiến trúc và Xây dựng Long Biên (LONGBIENCO) – kiến trúc, xây dựng, cơ điện, PCCC, trang trí nội – ngoại thất, tư vấn xây dựng tại TP. Hồ Chí Minh.',
   },
   common: {
     skipToContent: 'Bỏ qua tới nội dung chính',
@@ -58,7 +58,7 @@ export const viDictionary = {
       metrics: {
         foundedValue: '2004',
         foundedLabel: 'Năm thành lập',
-        capitalValue: '100 Tỷ',
+        capitalValue: '10 Tỷ',
         capitalLabel: 'Vốn điều lệ (VNĐ)',
         fieldsValue: '06',
         fieldsLabel: 'Lĩnh vực cốt lõi',
@@ -99,9 +99,9 @@ export const viDictionary = {
   },
   about: {
     sectionTitle: 'Giới thiệu',
-    sectionSub: 'Công ty Cổ phần Kiến trúc và Xây dựng Long Biên – thành lập từ năm 2004 tại TP. Hồ Chí Minh.',
+    sectionSub: 'Công ty TNHH Kiến trúc và Xây dựng Long Biên – thành lập từ năm 2004 tại TP. Hồ Chí Minh.',
     foundedLabel: 'Năm thành lập',
-    capitalValue: '100 tỷ',
+    capitalValue: '10 tỷ',
     capitalLabel: 'Vốn điều lệ (VNĐ)',
     fieldsLabel: 'Lĩnh vực hoạt động',
     projectsLabel: 'Dự án tiêu biểu',
@@ -120,11 +120,11 @@ export const viDictionary = {
       email: 'Email',
       website: 'Website',
       taxCode: 'Mã số thuế',
-      bank: 'Tài khoản ngân hàng',
+      bank: 'Ngân hàng',
       capital: 'Vốn điều lệ',
       registration: 'Đăng ký kinh doanh',
     },
-    orgSub: 'Cơ cấu tổ chức quản lý và điều hành của Công ty Cổ phần Kiến trúc và Xây dựng Long Biên.',
+    orgSub: 'Cơ cấu tổ chức quản lý và điều hành của Công ty TNHH Kiến trúc và Xây dựng Long Biên.',
     orgTitle: 'Sơ đồ tổ chức',
     orgNote: 'Sơ đồ cơ cấu tổ chức Long Biên Corporation',
     orgUnitsHeading: 'Các khối và đơn vị trực thuộc',
@@ -253,6 +253,29 @@ export const viDictionary = {
     close: 'Đóng',
     openAria: 'Mở bảng hỗ trợ trực tuyến',
     closeAria: 'Đóng bảng hỗ trợ trực tuyến',
+  },
+  aiChat: {
+    buttonLabel: 'Trợ lý AI Xây dựng',
+    title: 'Trợ lý AI Xây dựng',
+    subtitle: 'Tư vấn chuyên ngành kiến trúc, xây dựng & PCCC',
+    scopeBadge: 'Chuyên đề Xây dựng',
+    openAria: 'Mở hộp thoại Trợ lý AI Xây dựng',
+    closeAria: 'Đóng hộp thoại Trợ lý AI Xây dựng',
+    resetAria: 'Bắt đầu cuộc trò chuyện mới',
+    resetLabel: 'Mới',
+    welcome:
+      'Xin chào! Tôi là Trợ lý AI chuyên về lĩnh vực Xây dựng của Long Biên. Tôi chỉ hỗ trợ giải đáp các câu hỏi liên quan đến kiến trúc, thi công xây dựng, vật liệu, dự toán, cơ điện (M&E), PCCC, nội – ngoại thất và dịch vụ của công ty.',
+    startersHeading: 'Gợi ý câu hỏi về xây dựng:',
+    starters: [
+      'Chi phí thiết kế và thi công nhà phố trọn gói gồm những hạng mục nào?',
+      'Hồ sơ xin giấy phép xây dựng nhà ở tại TP. HCM cần chuẩn bị gì?',
+      'Quy chuẩn thiết kế & nghiệm thu hệ thống PCCC cho nhà xưởng là gì?',
+    ],
+    inputLabel: 'Nhập câu hỏi về xây dựng',
+    inputPlaceholder: 'Hỏi về thiết kế, kết cấu, vật liệu, PCCC, dự toán...',
+    sendAria: 'Gửi câu hỏi',
+    sending: 'Đang trả lời...',
+    disclaimer: 'AI chỉ giải đáp chủ đề xây dựng · Tư vấn báo giá chính xác vui lòng gọi 0903 601 957 hoặc 0774 946 497.',
   },
   lightbox: {
     clickToZoom: 'Phóng lớn',

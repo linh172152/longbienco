@@ -44,7 +44,7 @@ export default async function ContactPage({
       <ContactBand
         locale={locale}
         company={company}
-        primarySupport={supports[0]}
+        supports={supports}
         showSectionHeading={false}
       />
     </>

@@ -87,7 +87,7 @@ export function EditorialHero({
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pb-10 pt-12 sm:px-8 sm:pb-12 lg:px-10 lg:pb-14">
         <div className="grid items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="font-mono-tech text-sm font-medium tracking-[0.12em] text-on-dark-muted uppercase">
+            <p className="font-mono-tech text-sm font-bold tracking-[0.12em] text-on-dark uppercase">
               {currentSlide.sub}
             </p>
             <h1 className="font-display mt-3 max-w-3xl text-3xl font-extrabold leading-[1.12] text-on-dark sm:text-5xl lg:text-[3.5rem]">
@@ -160,7 +160,7 @@ export function EditorialHero({
               <p className="font-display text-xl font-extrabold text-on-dark sm:text-2xl">
                 {item.value}
               </p>
-              <p className="font-mono-tech mt-0.5 text-[11px] font-medium tracking-[0.08em] text-on-dark-muted uppercase">
+              <p className="font-mono-tech mt-0.5 text-[11px] font-bold tracking-[0.08em] text-on-dark-muted uppercase">
                 {item.label}
               </p>
             </div>

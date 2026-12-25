@@ -34,6 +34,7 @@ export default async function LocaleHomePage({
         indexCode={t.home.sectionIndices.about}
         heading={t.home.about.heading}
         leadSuffix={t.home.about.leadSuffix}
+        viewDetailLabel={t.common.viewDetail}
         company={bundle.company}
         criteria={bundle.criteria}
         aboutLinks={bundle.aboutLinks}
@@ -69,10 +70,6 @@ export default async function LocaleHomePage({
           tabEnterprises: t.home.ecosystem.tabEnterprises,
           tabJointVentures: t.home.ecosystem.tabJointVentures,
           viewAllCta: t.home.ecosystem.viewAllCta,
-          directorLabel: t.memberUnits.directorLabel,
-          taxCodeLabel: t.memberUnits.taxCodeLabel,
-          phoneLabel: t.memberUnits.phoneLabel,
-          addressLabel: t.memberUnits.addressLabel,
           activitiesHeading: t.memberUnits.activitiesHeading,
           enterpriseBadge: t.memberUnits.enterpriseBadge,
         }}

@@ -9,7 +9,7 @@ interface ContactBandProps {
   locale: Locale
   indexCode?: string
   company: CompanyInfo
-  primarySupport?: SupportContact
+  supports?: readonly SupportContact[]
   defaultSubject?: string
   showSectionHeading?: boolean
   showInfoCard?: boolean
@@ -19,7 +19,7 @@ export function ContactBand({
   locale,
   indexCode,
   company,
-  primarySupport,
+  supports = [],
   defaultSubject,
   showSectionHeading = true,
   showInfoCard = true,
@@ -43,64 +43,67 @@ export function ContactBand({
           </div>
         )}
 
-        {showInfoCard && primarySupport ? (
+        {showInfoCard && supports.length > 0 ? (
           <>
             <div className="grid gap-8 lg:grid-cols-12">
               {/* Left 5 cols: Obsidian Headquarters Dossier */}
               <div className="flex flex-col justify-between border border-hairline-dark bg-obsidian text-on-dark lg:col-span-5">
                 <div className="border-b-2 border-vermilion px-6 py-5">
-                  <p className="font-mono-tech text-[11px] tracking-[0.16em] text-on-dark-muted uppercase">
+                  <p className="font-mono-tech text-[11px] font-bold tracking-[0.16em] text-on-dark-muted uppercase">
                     {company.abbreviation}
                   </p>
                   <h3 className="font-display mt-1.5 text-xl font-bold text-on-dark">
                     {t.contact.infoHeading}
                   </h3>
-                  <p className="mt-1 text-xs text-on-dark-muted">{company.legalName}</p>
+                  <p className="mt-1 text-xs font-medium text-on-dark-muted">{company.legalName}</p>
                 </div>
 
                 <div className="flex-1 divide-y divide-hairline-dark px-6">
                   <div className="flex items-start gap-3.5 py-4">
                     <Icon name="mapPin" className="mt-1 h-4 w-4 shrink-0 text-vermilion" />
                     <div>
-                      <p className="font-mono-tech text-[11px] tracking-[0.14em] text-on-dark-muted uppercase">
+                      <p className="font-mono-tech text-[11px] font-bold tracking-[0.14em] text-on-dark-muted uppercase">
                         {t.contact.addressLabel}
                       </p>
                       <p className="mt-1 text-sm leading-relaxed text-on-dark">{company.address}</p>
                     </div>
                   </div>
 
-                  <div className="flex items-start justify-between gap-4 py-5">
-                    <div className="flex items-start gap-4">
-                      <Icon name="phone" className="mt-1 h-4 w-4 shrink-0 text-vermilion" />
-                      <div>
-                        <p className="font-mono-tech text-[11px] tracking-[0.14em] text-on-dark-muted uppercase">
-                          {t.contact.phoneLabel} · {primarySupport.name}
-                        </p>
-                        <a
-                          href={`tel:${company.tel}`}
-                          className="font-mono-tech mt-1 inline-block text-lg font-semibold text-on-dark hover:text-vermilion"
-                        >
-                          {company.phone}
-                        </a>
+                  {supports.map((person) => (
+                    <div key={person.tel} className="flex items-start justify-between gap-4 py-4">
+                      <div className="flex items-start gap-3.5">
+                        <Icon name="phone" className="mt-1 h-4 w-4 shrink-0 text-vermilion" />
+                        <div>
+                          <p className="font-mono-tech text-[11px] font-bold tracking-[0.12em] text-on-dark-muted uppercase">
+                            {person.name}
+                          </p>
+                          <p className="text-xs text-on-dark-muted">{person.role}</p>
+                          <a
+                            href={`tel:${person.tel}`}
+                            className="font-mono-tech mt-1 inline-block text-lg font-bold text-on-dark hover:text-vermilion"
+                          >
+                            {person.phone}
+                          </a>
+                        </div>
                       </div>
+                      <a
+                        href={`tel:${person.tel}`}
+                        className="inline-flex min-h-10 shrink-0 items-center bg-vermilion px-4 py-2 text-xs font-bold text-surface transition hover:bg-vermilion-hover"
+                      >
+                        {t.support.call}
+                      </a>
                     </div>
-                    <a
-                      href={`tel:${company.tel}`}
-                      className="inline-flex min-h-10 shrink-0 items-center bg-vermilion px-4 py-2 text-xs font-semibold text-surface transition hover:bg-vermilion-hover"
-                    >
-                      {t.support.call}
-                    </a>
-                  </div>
+                  ))}
 
-                  <div className="flex items-start gap-4 py-5">
+                  <div className="flex items-start gap-3.5 py-4">
                     <Icon name="mail" className="mt-1 h-4 w-4 shrink-0 text-vermilion" />
                     <div>
-                      <p className="font-mono-tech text-[11px] tracking-[0.14em] text-on-dark-muted uppercase">
+                      <p className="font-mono-tech text-[11px] font-bold tracking-[0.14em] text-on-dark-muted uppercase">
                         {t.contact.emailLabel}
                       </p>
                       <a
                         href={`mailto:${company.email}`}
-                        className="mt-1 inline-block text-sm font-medium text-on-dark hover:text-vermilion"
+                        className="mt-1 inline-block text-sm font-semibold text-on-dark hover:text-vermilion"
                       >
                         {company.email}
                       </a>
@@ -108,18 +111,18 @@ export function ContactBand({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 border-t border-hairline-dark bg-graphite px-7 py-5 text-xs">
+                <div className="grid grid-cols-2 gap-4 border-t border-hairline-dark bg-graphite px-6 py-4 text-xs">
                   <div>
-                    <p className="font-mono-tech text-[10px] tracking-[0.14em] text-on-dark-muted uppercase">
+                    <p className="font-mono-tech text-[10px] font-bold tracking-[0.14em] text-on-dark-muted uppercase">
                       {t.contact.hoursLabel}
                     </p>
-                    <p className="mt-1 text-on-dark">{company.hours}</p>
+                    <p className="mt-1 font-medium text-on-dark">{company.hours}</p>
                   </div>
                   <div>
-                    <p className="font-mono-tech text-[10px] tracking-[0.14em] text-on-dark-muted uppercase">
+                    <p className="font-mono-tech text-[10px] font-bold tracking-[0.14em] text-on-dark-muted uppercase">
                       {t.contact.taxCodeLabel}
                     </p>
-                    <p className="font-mono-tech mt-1 font-medium text-on-dark">{company.taxCode}</p>
+                    <p className="font-mono-tech mt-1 font-bold text-on-dark">{company.taxCode}</p>
                   </div>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { POST as postChat } from '@/app/api/chat/route'
 import { POST as postContact } from '@/app/api/contact/route'
 import { GET as getGallery, POST as postGallery } from '@/app/api/gallery/route'
 import { GET as getSeasonal, PUT as putSeasonal } from '@/app/api/seasonal/route'
@@ -73,5 +74,19 @@ describe('API route boundary contracts', () => {
       }),
     )
     expect(invalidCombo.status).toBe(400)
+  })
+
+  it('validates /api/chat JSON payload and rejects empty messages', async () => {
+    const emptyMsg = await postChat(
+      new NextRequest('http://localhost:3006/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale: 'vi', message: '   ', history: [] }),
+      }),
+    )
+    expect(emptyMsg.status).toBe(400)
+    const body = (await emptyMsg.json()) as { ok: boolean; code: string }
+    expect(body.ok).toBe(false)
+    expect(body.code).toBe('VALIDATION_ERROR')
   })
 })

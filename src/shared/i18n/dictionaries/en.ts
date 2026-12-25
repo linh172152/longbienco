@@ -11,7 +11,7 @@ export const enDictionary: DeepString<UiDictionary> = {
   meta: {
     siteTitle: 'Long Bien Corporation | Architecture – Construction – Engineering Consulting',
     siteDescription:
-      'Long Bien Architecture & Construction Corporation (LONGBIENCO) — architecture, civil & industrial construction, MEP, fire protection, interior/exterior fit-out, and construction consulting in Ho Chi Minh City.',
+      'Long Bien Architecture & Construction Co., Ltd. (LONGBIENCO) — architecture, civil & industrial construction, MEP, fire protection, interior/exterior fit-out, and construction consulting in Ho Chi Minh City.',
   },
   common: {
     skipToContent: 'Skip to main content',
@@ -67,7 +67,7 @@ export const enDictionary: DeepString<UiDictionary> = {
       metrics: {
         foundedValue: '2004',
         foundedLabel: 'Year Established',
-        capitalValue: '100B VND',
+        capitalValue: '10B VND',
         capitalLabel: 'Charter Capital',
         fieldsValue: '06',
         fieldsLabel: 'Core Disciplines',
@@ -108,9 +108,9 @@ export const enDictionary: DeepString<UiDictionary> = {
   },
   about: {
     sectionTitle: 'About Us',
-    sectionSub: 'Long Bien Architecture & Construction Corporation — established in 2004 in Ho Chi Minh City.',
+    sectionSub: 'Long Bien Architecture & Construction Co., Ltd. — established in 2004 in Ho Chi Minh City.',
     foundedLabel: 'Established',
-    capitalValue: '100B VND',
+    capitalValue: '10B VND',
     capitalLabel: 'Charter Capital',
     fieldsLabel: 'Core Disciplines',
     projectsLabel: 'Key Projects',
@@ -129,11 +129,11 @@ export const enDictionary: DeepString<UiDictionary> = {
       email: 'Email',
       website: 'Website',
       taxCode: 'Tax Code',
-      bank: 'Bank Account',
+      bank: 'Bank',
       capital: 'Charter Capital',
       registration: 'Business Registration',
     },
-    orgSub: 'Management and operational structure of Long Bien Architecture & Construction Corporation.',
+    orgSub: 'Management and operational structure of Long Bien Architecture & Construction Co., Ltd.',
     orgTitle: 'Organization Chart',
     orgNote: 'Corporate structure of Long Bien Corporation',
     orgUnitsHeading: 'Divisions & Affiliated Units',
@@ -262,6 +262,29 @@ export const enDictionary: DeepString<UiDictionary> = {
     close: 'Close',
     openAria: 'Open direct support panel',
     closeAria: 'Close direct support panel',
+  },
+  aiChat: {
+    buttonLabel: 'Construction AI',
+    title: 'Construction AI Assistant',
+    subtitle: 'Architecture, civil engineering, MEP & fire safety Q&A',
+    scopeBadge: 'Construction Only',
+    openAria: 'Open Construction AI Assistant',
+    closeAria: 'Close Construction AI Assistant',
+    resetAria: 'Start a new conversation',
+    resetLabel: 'New',
+    welcome:
+      'Hello! I am Long Bien’s Construction AI Assistant. I strictly answer questions related to architecture, civil & industrial construction, materials, cost estimation, MEP, fire protection (PCCC), interior/exterior fit-out, and our services.',
+    startersHeading: 'Suggested construction topics:',
+    starters: [
+      'What phases are included in turnkey townhouse design and construction?',
+      'What documents are required for a building permit in Ho Chi Minh City?',
+      'What fire protection (PCCC) standards apply to industrial factories?',
+    ],
+    inputLabel: 'Ask a construction question',
+    inputPlaceholder: 'Ask about design, structures, materials, MEP, PCCC...',
+    sendAria: 'Send question',
+    sending: 'Thinking...',
+    disclaimer: 'Construction topics only · For project quotes, call 0903 601 957 or 0774 946 497.',
   },
   lightbox: {
     clickToZoom: 'Inspect full size',

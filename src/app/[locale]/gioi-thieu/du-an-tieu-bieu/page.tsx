@@ -48,13 +48,10 @@ export default async function FeaturedProjectsPage({
         </div>
 
         <div className="space-y-5 lg:col-span-9">
-          {data.projects.map((project, idx) => (
+          {data.projects.map((project) => (
             <article key={project.name} className="border border-hairline bg-surface">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-canvas px-6 py-4">
-                <span className="font-mono-tech text-xs font-semibold text-vermilion">
-                  PRJ-{String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className="border border-hairline bg-surface px-3 py-1 font-mono-tech text-[11px] font-medium text-ink">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-canvas px-6 py-3.5">
+                <span className="border border-hairline bg-surface px-3 py-1 font-mono-tech text-xs font-bold text-ink">
                   {project.service}
                 </span>
               </div>
@@ -62,19 +59,19 @@ export default async function FeaturedProjectsPage({
                 <h2 className="font-display text-xl font-bold text-ink">{project.name}</h2>
                 <dl className="mt-5 grid gap-4 border-t border-hairline pt-5 sm:grid-cols-2">
                   <div>
-                    <dt className="font-mono-tech text-[11px] text-ink-muted uppercase">
+                    <dt className="font-mono-tech text-xs font-bold text-ink uppercase">
                       {t.about.projectRows.owner}
                     </dt>
-                    <dd className="mt-1 text-sm font-medium text-ink">{project.owner}</dd>
+                    <dd className="mt-1 text-sm font-medium text-ink-secondary">{project.owner}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono-tech text-[11px] text-ink-muted uppercase">
+                    <dt className="font-mono-tech text-xs font-bold text-ink uppercase">
                       {t.about.projectRows.address}
                     </dt>
                     <dd className="mt-1 text-sm text-ink-secondary">{project.address}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono-tech text-[11px] text-ink-muted uppercase">
+                    <dt className="font-mono-tech text-xs font-bold text-ink uppercase">
                       {t.about.projectRows.scale}
                     </dt>
                     <dd className="font-mono-tech mt-1 text-sm font-semibold text-ink">
@@ -82,7 +79,7 @@ export default async function FeaturedProjectsPage({
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-mono-tech text-[11px] text-ink-muted uppercase">
+                    <dt className="font-mono-tech text-xs font-bold text-ink uppercase">
                       {t.about.projectRows.method}
                     </dt>
                     <dd className="mt-1 text-sm text-ink-secondary">{project.method}</dd>

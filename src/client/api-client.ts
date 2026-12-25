@@ -1,6 +1,7 @@
 import { API_ROUTES } from '@/shared/constants/routes'
 import type {
   ApiErrorResponse,
+  ChatMessageItem,
   GalleryCategory,
   GalleryItem,
   LiveNewsItem,
@@ -50,6 +51,18 @@ export interface ContactSubmitRequest {
 export const apiClient = {
   submitContact(payload: ContactSubmitRequest) {
     return requestJson<{ readonly provider: 'resend' | 'smtp' | 'honeypot' }>(API_ROUTES.contact, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+  },
+
+  sendConstructionChat(payload: {
+    readonly locale: Locale
+    readonly message: string
+    readonly history: readonly ChatMessageItem[]
+  }) {
+    return requestJson<{ readonly reply: string; readonly model: string }>(API_ROUTES.chat, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),

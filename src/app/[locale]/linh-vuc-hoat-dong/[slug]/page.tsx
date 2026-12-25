@@ -45,7 +45,7 @@ export default async function FieldDetailPage({
   if (!field) notFound()
 
   const t = getDictionary(locale)
-  const { fields, workSteps, pcccEquipment, company } = getFieldsSectionData(locale)
+  const { fields, workSteps, pcccEquipment, supports } = getFieldsSectionData(locale)
   const railLinks = fields.map((f) => ({
     label: f.name,
     href: localePath(locale, `${ROUTES.fields}/${f.slug}`),
@@ -155,15 +155,24 @@ export default async function FieldDetailPage({
               </h2>
               <p className="mt-2 text-sm text-on-dark-muted">
                 {t.fields.consultTextStart}{' '}
-                <a href={`tel:${company.tel}`} className="font-mono-tech font-semibold text-on-dark underline">
-                  {company.phone}
-                </a>{' '}
+                {supports.map((person, idx) => (
+                  <span key={person.tel}>
+                    {idx > 0 && ' / '}
+                    <a
+                      href={`tel:${person.tel}`}
+                      className="font-mono-tech font-bold text-on-dark underline hover:text-vermilion"
+                    >
+                      {person.phone}
+                    </a>{' '}
+                    ({person.name})
+                  </span>
+                ))}{' '}
                 {t.fields.consultTextEnd}
               </p>
             </div>
             <Link
               href={localePath(locale, ROUTES.contact)}
-              className="inline-flex min-h-12 shrink-0 items-center gap-2 bg-vermilion px-6 py-3 text-xs font-semibold tracking-[0.08em] text-surface uppercase transition hover:bg-vermilion-hover"
+              className="inline-flex min-h-12 shrink-0 items-center gap-2 bg-vermilion px-6 py-3 text-xs font-bold tracking-[0.08em] text-surface uppercase transition hover:bg-vermilion-hover"
             >
               <span>{t.fields.consultCta}</span>
               <Icon name="arrowRight" className="h-4 w-4" />

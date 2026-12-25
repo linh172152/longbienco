@@ -31,8 +31,8 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
   const [hiddenOnScroll, setHiddenOnScroll] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const scrollIdleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const lastScrollYRef = useRef(0)
+  const scrollAccumRef = useRef(0)
   const suppressHideUntilRef = useRef(0)
   const prefetchedRef = useRef<Set<string>>(new Set())
   const hoverOpenedAtRef = useRef<number>(0)
@@ -53,67 +53,63 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
   useEffect(() => {
     setOpenMegaHref(null)
     setMobileOpen(false)
-    if (scrollIdleTimerRef.current) {
-      clearTimeout(scrollIdleTimerRef.current)
-      scrollIdleTimerRef.current = null
-    }
+    scrollAccumRef.current = 0
     suppressHideUntilRef.current = Date.now() + 450
     lastScrollYRef.current = typeof window !== 'undefined' ? window.scrollY : 0
     setHiddenOnScroll(false)
   }, [pathname])
 
+  // Smart Headroom: scroll DOWN hides and stays hidden while reading (never pops over aligned headings);
+  // a brief upward scroll or pointer reaching top edge immediately reveals the menu.
   useEffect(() => {
     lastScrollYRef.current = window.scrollY
-
-    const clearIdleTimer = () => {
-      if (scrollIdleTimerRef.current) {
-        clearTimeout(scrollIdleTimerRef.current)
-        scrollIdleTimerRef.current = null
-      }
-    }
+    scrollAccumRef.current = 0
 
     const onScroll = () => {
       const currentY = window.scrollY
-      const delta = Math.abs(currentY - lastScrollYRef.current)
+      const diff = currentY - lastScrollYRef.current
       lastScrollYRef.current = currentY
 
       if (Date.now() < suppressHideUntilRef.current) {
         return
       }
 
-      if (currentY <= 48 || mobileOpen) {
-        clearIdleTimer()
+      if (currentY <= 60 || mobileOpen || openMegaHref !== null) {
+        scrollAccumRef.current = 0
         setHiddenOnScroll(false)
         return
       }
 
-      if (delta < 2) return
+      if (Math.abs(diff) < 1) return
 
-      setOpenMegaHref(null)
-      setHiddenOnScroll(true)
+      // Reset accumulator whenever scroll direction reverses
+      if ((diff > 0 && scrollAccumRef.current < 0) || (diff < 0 && scrollAccumRef.current > 0)) {
+        scrollAccumRef.current = 0
+      }
+      scrollAccumRef.current += diff
 
-      clearIdleTimer()
-      scrollIdleTimerRef.current = setTimeout(() => {
+      if (scrollAccumRef.current >= 14 && currentY > 88) {
+        setOpenMegaHref(null)
+        setHiddenOnScroll(true)
+        scrollAccumRef.current = 0
+      } else if (scrollAccumRef.current <= -28) {
         setHiddenOnScroll(false)
-      }, 1100)
+        scrollAccumRef.current = 0
+      }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       window.removeEventListener('scroll', onScroll)
-      clearIdleTimer()
     }
-  }, [mobileOpen])
+  }, [mobileOpen, openMegaHref])
 
   // If user intentionally reaches for the top edge while hidden, reveal promptly
   useEffect(() => {
     if (!hiddenOnScroll) return
     const onPointerMove = (event: MouseEvent) => {
-      if (event.clientY <= 24) {
-        if (scrollIdleTimerRef.current) {
-          clearTimeout(scrollIdleTimerRef.current)
-          scrollIdleTimerRef.current = null
-        }
+      if (event.clientY <= 14) {
+        scrollAccumRef.current = 0
         setHiddenOnScroll(false)
       }
     }
@@ -224,13 +220,15 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
                     prefetchUrl(item.href)
                   }}
                   onFocus={() => prefetchUrl(item.href)}
-                  className={`relative whitespace-nowrap px-3 py-2.5 text-[15.5px] font-semibold transition xl:px-3.5 xl:text-[16.5px] ${
-                    active ? 'text-ink' : 'text-ink-secondary hover:text-ink'
+                  className={`relative whitespace-nowrap px-3.5 py-2.5 text-[15.5px] font-bold transition xl:px-4 xl:text-[16.5px] ${
+                    active
+                      ? 'bg-obsidian text-on-dark'
+                      : 'text-ink hover:bg-recessed'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute inset-x-3 bottom-0 h-[2.5px] bg-vermilion xl:inset-x-3.5" aria-hidden="true" />
+                    <span className="absolute inset-x-0 bottom-0 h-[3px] bg-vermilion" aria-hidden="true" />
                   )}
                 </Link>
               )
@@ -251,19 +249,25 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
                     item.children?.forEach((child) => prefetchUrl(child.href))
                   }}
                   onClick={() => handleToggleMegaByClick(item.href)}
-                  className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-[15.5px] font-semibold transition cursor-pointer xl:px-3.5 xl:text-[16.5px] ${
-                    active || isOpen ? 'text-ink' : 'text-ink-secondary hover:text-ink'
+                  className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 text-[15.5px] font-bold transition cursor-pointer xl:px-4 xl:text-[16.5px] ${
+                    active || isOpen
+                      ? 'bg-obsidian text-on-dark'
+                      : 'text-ink hover:bg-recessed'
                   }`}
                 >
                   <span>{item.label}</span>
                   <Icon
                     name="chevronDown"
                     className={`h-4 w-4 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-vermilion' : 'text-ink-muted'
+                      isOpen
+                        ? 'rotate-180 text-vermilion'
+                        : active
+                          ? 'text-on-dark'
+                          : 'text-ink-muted'
                     }`}
                   />
                   {(active || isOpen) && (
-                    <span className="absolute inset-x-3 bottom-0 h-[2.5px] bg-vermilion xl:inset-x-3.5" aria-hidden="true" />
+                    <span className="absolute inset-x-0 bottom-0 h-[3px] bg-vermilion" aria-hidden="true" />
                   )}
                 </button>
               </div>
@@ -382,12 +386,15 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex min-h-12 items-center justify-between py-3 text-base font-semibold ${
-                        active ? 'text-vermilion' : 'text-ink'
+                      className={`flex min-h-12 items-center justify-between px-3 py-3 text-base font-bold transition ${
+                        active ? 'bg-obsidian text-on-dark' : 'text-ink hover:bg-recessed'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <Icon name="arrowRight" className="h-4 w-4 text-ink-muted" />
+                      <Icon
+                        name="arrowRight"
+                        className={`h-4 w-4 ${active ? 'text-vermilion' : 'text-ink-muted'}`}
+                      />
                     </Link>
                   </li>
                 )
@@ -399,8 +406,8 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex min-h-12 flex-1 items-center text-base font-semibold ${
-                        active ? 'text-vermilion' : 'text-ink'
+                      className={`flex min-h-12 flex-1 items-center px-3 text-base font-bold transition ${
+                        active ? 'bg-obsidian text-on-dark' : 'text-ink hover:bg-recessed'
                       }`}
                     >
                       {item.label}

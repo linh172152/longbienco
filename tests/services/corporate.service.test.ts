@@ -21,12 +21,14 @@ describe('corporate.service — 100% content parity with longbienco', () => {
       expect(home.company.foundedYear).toBe(2004)
       expect(home.company.taxCode).toBe('0303541368')
       expect(home.company.phone).toBe('0903 601 957')
+      expect(home.company.secondaryPhone).toBe('0774 946 497')
       expect(home.company.email).toBe('longbienxd@gmail.com')
+      expect(home.supports).toHaveLength(2)
 
       expect(home.slides).toHaveLength(3)
       expect(about.criteria).toHaveLength(4)
       expect(about.orgUnits).toHaveLength(13)
-      expect(about.boardMembers).toHaveLength(1)
+      expect(about.boardMembers).toHaveLength(2)
       expect(about.keyStaff).toHaveLength(11)
       expect(about.projects).toHaveLength(4)
 

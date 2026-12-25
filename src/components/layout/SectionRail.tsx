@@ -21,7 +21,7 @@ export function SectionRail({ heading, links }: SectionRailProps) {
     <aside className="lg:sticky lg:top-24 lg:self-start">
       <div className="border border-hairline bg-surface">
         <div className="border-b border-hairline bg-obsidian px-5 py-3.5">
-          <p className="font-mono-tech text-[11px] font-medium tracking-[0.16em] text-on-dark uppercase">
+          <p className="font-mono-tech text-xs font-bold tracking-[0.14em] text-on-dark uppercase">
             {heading}
           </p>
         </div>
@@ -34,14 +34,18 @@ export function SectionRail({ heading, links }: SectionRailProps) {
                   <Link
                     href={link.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-11 items-center justify-between gap-3 border-l-2 px-4 py-3 text-sm transition ${
+                    className={`flex min-h-11 items-center justify-between gap-3 border-l-4 px-4 py-3 text-sm font-bold transition ${
                       active
-                        ? 'border-vermilion bg-canvas font-semibold text-ink'
-                        : 'border-transparent text-ink-secondary hover:bg-canvas hover:text-ink'
+                        ? 'border-vermilion bg-obsidian text-on-dark'
+                        : 'border-transparent bg-surface text-ink hover:bg-recessed'
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="font-mono-tech text-[11px] text-ink-muted">
+                      <span
+                        className={`font-mono-tech text-xs font-bold ${
+                          active ? 'text-vermilion' : 'text-ink-muted'
+                        }`}
+                      >
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span>{link.label}</span>
