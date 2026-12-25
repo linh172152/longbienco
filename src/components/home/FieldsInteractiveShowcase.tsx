@@ -93,7 +93,7 @@ export function FieldsInteractiveShowcase({
                             {field.name}
                           </p>
                           <p
-                            className={`mt-1 line-clamp-1 text-xs leading-relaxed ${
+                            className={`mt-1 line-clamp-1 text-sm leading-relaxed ${
                               isSelected ? 'text-ink-secondary' : 'text-on-dark-muted'
                             }`}
                           >
@@ -142,9 +142,9 @@ export function FieldsInteractiveShowcase({
                   {activeField.points.slice(0, 6).map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-2 text-xs font-medium leading-relaxed text-on-dark"
+                      className="flex items-start gap-2 text-sm font-medium leading-relaxed text-on-dark"
                     >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-vermilion" aria-hidden="true" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-vermilion" aria-hidden="true" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -185,7 +185,7 @@ export function FieldsInteractiveShowcase({
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
                   <h3 className="font-display text-lg font-extrabold text-on-dark">{field.name}</h3>
-                  <p className="mt-2 text-xs font-medium leading-relaxed text-on-dark-muted">
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-on-dark-muted">
                     {field.desc}
                   </p>
                 </div>

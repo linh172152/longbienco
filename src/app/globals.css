@@ -32,6 +32,12 @@
   --font-display: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Lift smaller text tiers for effortless legibility while keeping base & headings unchanged */
+  --text-xs: 0.86rem;
+  --text-xs--line-height: 1.48;
+  --text-sm: 0.95rem;
+  --text-sm--line-height: 1.56;
 }
 
 :root {

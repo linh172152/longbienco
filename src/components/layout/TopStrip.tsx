@@ -38,7 +38,7 @@ export function TopStrip({
     <div className="relative z-50 border-b border-hairline-dark bg-obsidian text-on-dark">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-5 py-1.5 sm:px-8 lg:px-10">
         <div className="flex min-w-0 items-center gap-3 text-on-dark-muted">
-          <span className="truncate font-mono-tech text-[11px] tracking-[0.12em] uppercase sm:text-xs">
+          <span className="truncate font-mono-tech text-xs font-semibold tracking-[0.1em] uppercase">
             {dateLabel || company.abbreviation}
           </span>
         </div>

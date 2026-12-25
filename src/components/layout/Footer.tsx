@@ -42,7 +42,7 @@ export function Footer({ locale, company, fields, supports }: FooterProps) {
                 <p className="font-display text-base font-bold tracking-[0.04em] text-on-dark">
                   {company.displayName}
                 </p>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] text-on-dark-muted uppercase">
+                <p className="font-mono-tech text-[12px] font-extrabold tracking-[0.12em] text-on-dark uppercase">
                   {company.tagline}
                 </p>
               </div>

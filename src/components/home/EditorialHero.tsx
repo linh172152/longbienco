@@ -160,7 +160,7 @@ export function EditorialHero({
               <p className="font-display text-xl font-extrabold text-on-dark sm:text-2xl">
                 {item.value}
               </p>
-              <p className="font-mono-tech mt-0.5 text-[11px] font-bold tracking-[0.08em] text-on-dark-muted uppercase">
+              <p className="font-mono-tech mt-0.5 text-xs font-bold tracking-[0.06em] text-on-dark-muted uppercase">
                 {item.label}
               </p>
             </div>

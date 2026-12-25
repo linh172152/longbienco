@@ -37,7 +37,7 @@ export function PartnersAgenciesStrip({
 
         {/* Strategic Partners */}
         <div className="mt-10">
-          <p className="font-mono-tech text-[11px] font-medium tracking-[0.16em] text-ink-muted uppercase">
+          <p className="font-mono-tech text-xs font-bold tracking-[0.14em] text-ink uppercase">
             {partnersLabel}
           </p>
           <div className="mt-4 grid gap-px border border-hairline bg-hairline md:grid-cols-2">
@@ -61,15 +61,15 @@ export function PartnersAgenciesStrip({
                     <h3 className="font-display text-lg font-bold text-ink group-hover:text-vermilion">
                       {partner.name}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                    <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
                       {partner.role[locale]}
                     </p>
-                    <p className="font-mono-tech mt-1.5 text-[11px] text-ink-muted">
+                    <p className="font-mono-tech mt-1.5 text-xs text-ink-muted">
                       {partner.domain}
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 font-mono-tech text-xs font-medium text-ink transition group-hover:text-vermilion">
+                <span className="inline-flex shrink-0 items-center gap-1.5 font-mono-tech text-xs font-bold text-ink transition group-hover:text-vermilion">
                   <span>{visitWebsiteLabel}</span>
                   <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
                 </span>
@@ -80,7 +80,7 @@ export function PartnersAgenciesStrip({
 
         {/* Relevant Authorities */}
         <div className="mt-10">
-          <p className="font-mono-tech text-[11px] font-medium tracking-[0.16em] text-ink-muted uppercase">
+          <p className="font-mono-tech text-xs font-bold tracking-[0.14em] text-ink uppercase">
             {agenciesLabel}
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -104,16 +104,16 @@ export function PartnersAgenciesStrip({
 
                 <div className="flex flex-1 flex-col justify-between gap-3 p-4">
                   <div>
-                    <p className="font-mono-tech text-[11px] font-medium text-ink-muted">
+                    <p className="font-mono-tech text-xs font-medium text-ink-muted">
                       {agency.group[locale]}
                     </p>
-                    <h3 className="font-display mt-1 text-sm font-bold leading-snug text-ink transition group-hover:text-vermilion">
+                    <h3 className="font-display mt-1 text-base font-bold leading-snug text-ink transition group-hover:text-vermilion">
                       {agency.name[locale]}
                     </h3>
                   </div>
 
                   <div className="flex items-center justify-between gap-2 border-t border-hairline pt-2.5 text-xs text-ink-muted">
-                    <span className="truncate font-mono-tech text-[11px]">{agency.domain}</span>
+                    <span className="truncate font-mono-tech text-xs">{agency.domain}</span>
                     <Icon
                       name="arrowUpRight"
                       className="h-3.5 w-3.5 shrink-0 text-ink-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-vermilion"

@@ -17,7 +17,7 @@ export function ProcessTimeline({ heading, steps }: ProcessTimelineProps) {
             </span>
             <div className="mt-3.5">
               <h3 className="font-display text-base font-bold text-ink">{step.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{step.text}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">{step.text}</p>
             </div>
           </li>
         ))}

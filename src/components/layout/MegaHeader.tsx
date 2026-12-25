@@ -194,7 +194,7 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
             <span className="font-display truncate text-base font-extrabold tracking-tight text-ink sm:text-lg md:text-[20px]">
               {company.displayName}
             </span>
-            <span className="mt-0.5 truncate text-[11px] font-bold tracking-[0.14em] text-ink-muted uppercase">
+            <span className="mt-0.5 truncate text-[12.5px] font-extrabold tracking-[0.12em] text-ink uppercase">
               {company.tagline}
             </span>
           </div>
@@ -310,14 +310,14 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
         >
           <div className="mx-auto grid max-w-[1400px] grid-cols-12 px-8 py-5 lg:px-10">
             <div className="col-span-3 border-r border-hairline pr-6">
-              <p className="font-mono-tech text-[11px] font-semibold tracking-[0.14em] text-vermilion uppercase">
+              <p className="font-mono-tech text-xs font-bold tracking-[0.14em] text-vermilion uppercase">
                 {company.abbreviation}
               </p>
               <h2 className="font-display mt-1.5 text-lg font-bold text-ink">
                 {activeMegaItem.label}
               </h2>
               {activeMegaItem.description && (
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                   {activeMegaItem.description}
                 </p>
               )}
@@ -342,10 +342,10 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-baseline gap-2">
-                        <span className="font-mono-tech text-[11px] font-semibold text-vermilion">
+                        <span className="font-mono-tech text-xs font-bold text-vermilion">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
-                        <p className="text-sm font-semibold leading-snug text-ink transition group-hover:text-vermilion">
+                        <p className="text-sm font-bold leading-snug text-ink transition group-hover:text-vermilion">
                           {child.label}
                         </p>
                       </div>

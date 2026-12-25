@@ -14,12 +14,12 @@ export function PersonDossierCard({ index, person }: PersonDossierCardProps) {
           <span className="font-mono-tech text-xs font-medium text-vermilion">
             {String(index + 1).padStart(2, '0')}
           </span>
-          <span className="border border-hairline bg-canvas px-2.5 py-0.5 font-mono-tech text-[11px] font-medium text-ink">
+          <span className="border border-hairline bg-canvas px-2.5 py-0.5 font-mono-tech text-xs font-bold text-ink">
             {person.role}
           </span>
         </div>
 
-        <h3 className="font-display mt-3 text-base font-bold text-ink">
+        <h3 className="font-display mt-3 text-lg font-bold text-ink">
           {person.title ? `${person.title} ` : ''}
           {person.name}
         </h3>
@@ -27,8 +27,8 @@ export function PersonDossierCard({ index, person }: PersonDossierCardProps) {
         {person.lines.length > 0 && (
           <ul className="mt-2.5 space-y-1 border-t border-hairline pt-2.5">
             {person.lines.map((line) => (
-              <li key={line} className="flex items-start gap-2 text-xs leading-relaxed text-ink-secondary">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-vermilion" aria-hidden="true" />
+              <li key={line} className="flex items-start gap-2 text-sm leading-relaxed text-ink-secondary">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-vermilion" aria-hidden="true" />
                 <span>{line}</span>
               </li>
             ))}
@@ -37,7 +37,7 @@ export function PersonDossierCard({ index, person }: PersonDossierCardProps) {
       </div>
 
       {(person.phone || person.email) && (
-        <div className="mt-5 flex flex-wrap gap-3 border-t border-hairline pt-4 text-xs">
+        <div className="mt-5 flex flex-wrap gap-3 border-t border-hairline pt-4 text-sm">
           {person.phone && (
             <a
               href={`tel:${person.phone.replace(/\s+/g, '')}`}

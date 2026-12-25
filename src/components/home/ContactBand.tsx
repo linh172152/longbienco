@@ -111,15 +111,15 @@ export function ContactBand({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 border-t border-hairline-dark bg-graphite px-6 py-4 text-xs">
+                <div className="grid grid-cols-2 gap-4 border-t border-hairline-dark bg-graphite px-6 py-4 text-sm">
                   <div>
-                    <p className="font-mono-tech text-[10px] font-bold tracking-[0.14em] text-on-dark-muted uppercase">
+                    <p className="font-mono-tech text-xs font-bold tracking-[0.12em] text-on-dark-muted uppercase">
                       {t.contact.hoursLabel}
                     </p>
                     <p className="mt-1 font-medium text-on-dark">{company.hours}</p>
                   </div>
                   <div>
-                    <p className="font-mono-tech text-[10px] font-bold tracking-[0.14em] text-on-dark-muted uppercase">
+                    <p className="font-mono-tech text-xs font-bold tracking-[0.12em] text-on-dark-muted uppercase">
                       {t.contact.taxCodeLabel}
                     </p>
                     <p className="font-mono-tech mt-1 font-bold text-on-dark">{company.taxCode}</p>

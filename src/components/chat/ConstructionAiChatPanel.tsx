@@ -147,14 +147,14 @@ export function ConstructionAiChatPanel({
       {/* Messages Area */}
       <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-canvas p-4">
         {/* Welcome Bubble */}
-        <div className="border border-hairline bg-surface p-3.5 text-xs leading-relaxed text-ink">
+        <div className="border border-hairline bg-surface p-3.5 text-sm leading-relaxed text-ink">
           {labels.welcome}
         </div>
 
         {/* Starter Prompts (before first message) */}
         {messages.length === 0 && (
           <div className="space-y-2 pt-1">
-            <p className="font-mono-tech text-[11px] font-bold text-ink-muted uppercase">
+            <p className="font-mono-tech text-xs font-bold text-ink-muted uppercase">
               {labels.startersHeading}
             </p>
             <div className="flex flex-col gap-1.5">
@@ -164,7 +164,7 @@ export function ConstructionAiChatPanel({
                   type="button"
                   disabled={sending}
                   onClick={() => void sendMessage(prompt)}
-                  className="border border-hairline bg-surface px-3 py-2 text-left text-xs font-medium text-ink transition hover:border-obsidian hover:bg-recessed cursor-pointer"
+                  className="border border-hairline bg-surface px-3 py-2 text-left text-xs font-semibold text-ink transition hover:border-obsidian hover:bg-recessed cursor-pointer"
                 >
                   {prompt}
                 </button>
@@ -180,7 +180,7 @@ export function ConstructionAiChatPanel({
             className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-[88%] whitespace-pre-line px-3.5 py-2.5 text-xs leading-relaxed ${
+              className={`max-w-[88%] whitespace-pre-line px-3.5 py-2.5 text-sm leading-relaxed ${
                 msg.role === 'user'
                   ? 'bg-obsidian font-medium text-on-dark'
                   : 'border border-hairline bg-surface text-ink'
@@ -239,7 +239,7 @@ export function ConstructionAiChatPanel({
             <Icon name="send" className="h-4 w-4" />
           </button>
         </div>
-        <p className="mt-1.5 text-[10px] leading-snug text-ink-muted">{labels.disclaimer}</p>
+        <p className="mt-1.5 text-[11px] leading-snug text-ink-muted">{labels.disclaimer}</p>
       </form>
     </div>
   )

@@ -88,12 +88,12 @@ export default async function AboutOverviewPage({
             <dl className="mt-6 divide-y divide-hairline border-y border-hairline">
               {profileRows.map((row) => (
                 <div key={row.label} className="grid gap-1.5 py-3.5 sm:grid-cols-12 sm:gap-4">
-                  <dt className="text-xs font-bold tracking-wider text-ink uppercase sm:col-span-4">
+                  <dt className="text-sm font-bold tracking-wide text-ink uppercase sm:col-span-4">
                     {row.label}
                   </dt>
                   <dd
                     className={`text-sm leading-relaxed sm:col-span-8 ${
-                      row.strong ? 'font-semibold text-ink' : 'text-ink-secondary'
+                      row.strong ? 'font-bold text-ink' : 'text-ink-secondary'
                     } ${row.mono ? 'font-mono-tech' : ''}`}
                   >
                     {row.value}
@@ -120,7 +120,7 @@ export default async function AboutOverviewPage({
                     <h3 className="font-display mt-1.5 text-base font-bold text-ink group-hover:text-vermilion">
                       {field.name}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{field.desc}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">{field.desc}</p>
                   </div>
                   <span className="mt-4 inline-flex items-center gap-1 font-mono-tech text-xs font-medium text-ink">
                     <span>{t.fields.viewDetail}</span>

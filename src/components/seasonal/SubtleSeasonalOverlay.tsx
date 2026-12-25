@@ -785,7 +785,7 @@ function TetCornerBranchAndCouplet({
           <div className="seasonal-couplet-bar mb-2 h-1.5 w-8 rounded-full" />
           <div className="seasonal-couplet-text flex flex-col items-center gap-2 text-center font-extrabold tracking-widest">
             {words.map((word) => (
-              <span key={word} className="text-xs leading-none drop-shadow-xs">
+              <span key={word} className="text-[12px] leading-none drop-shadow-xs">
                 {word}
               </span>
             ))}

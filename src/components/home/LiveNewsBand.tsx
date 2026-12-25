@@ -169,7 +169,7 @@ export function LiveNewsBand({
                       alt={liveItems[0].title}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute left-4 top-4 bg-obsidian/90 px-3 py-1 font-mono-tech text-[11px] font-medium text-on-dark">
+                    <span className="absolute left-4 top-4 bg-obsidian/90 px-3 py-1 font-mono-tech text-xs font-bold text-on-dark">
                       {liveItems[0].source}
                     </span>
                   </div>
@@ -213,18 +213,18 @@ export function LiveNewsBand({
                     </div>
                     <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div>
-                        <div className="flex items-center gap-2 font-mono-tech text-[11px] text-ink-muted">
-                          <span className="font-medium text-vermilion">{item.source}</span>
+                        <div className="flex items-center gap-2 font-mono-tech text-xs text-ink-muted">
+                          <span className="font-semibold text-vermilion">{item.source}</span>
                           <span aria-hidden="true">·</span>
                           <span>{item.date}</span>
                         </div>
-                        <h3 className="font-display mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-ink transition group-hover:text-vermilion">
+                        <h3 className="font-display mt-1.5 line-clamp-2 text-base font-bold leading-snug text-ink transition group-hover:text-vermilion">
                           {item.title}
                         </h3>
                       </div>
-                      <span className="mt-2 inline-flex items-center gap-1 font-mono-tech text-[11px] font-medium text-ink-muted group-hover:text-ink">
+                      <span className="mt-2 inline-flex items-center gap-1 font-mono-tech text-xs font-semibold text-ink-muted group-hover:text-ink">
                         <span>{labels.readSource}</span>
-                        <Icon name="arrowUpRight" className="h-3 w-3" />
+                        <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
                       </span>
                     </div>
                   </a>
@@ -251,23 +251,23 @@ export function LiveNewsBand({
                           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                         />
                       </div>
-                      <div className="mt-3.5 flex items-center gap-2 font-mono-tech text-[11px] text-ink-muted">
-                        <span className="font-medium text-vermilion">{item.source}</span>
+                      <div className="mt-3.5 flex items-center gap-2 font-mono-tech text-xs text-ink-muted">
+                        <span className="font-semibold text-vermilion">{item.source}</span>
                         <span aria-hidden="true">·</span>
                         <span>{item.date}</span>
                       </div>
-                      <h3 className="font-display mt-1.5 line-clamp-2 text-sm font-bold leading-snug text-ink transition group-hover:text-vermilion">
+                      <h3 className="font-display mt-1.5 line-clamp-2 text-base font-bold leading-snug text-ink transition group-hover:text-vermilion">
                         {item.title}
                       </h3>
                       {item.summary && (
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-secondary">
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-secondary">
                           {item.summary}
                         </p>
                       )}
                     </div>
-                    <span className="mt-4 inline-flex items-center gap-1 font-mono-tech text-[11px] font-medium text-ink-muted group-hover:text-vermilion">
+                    <span className="mt-4 inline-flex items-center gap-1 font-mono-tech text-xs font-semibold text-ink-muted group-hover:text-vermilion">
                       <span>{labels.readSource}</span>
-                      <Icon name="arrowUpRight" className="h-3 w-3" />
+                      <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
                     </span>
                   </a>
                 ))}
@@ -291,7 +291,7 @@ export function LiveNewsBand({
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <div className="mt-4 flex items-center gap-2 font-mono-tech text-[11px] text-ink-muted">
+                  <div className="mt-4 flex items-center gap-2 font-mono-tech text-xs text-ink-muted">
                     <span className="text-vermilion">{article.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{article.date}</span>
@@ -299,7 +299,7 @@ export function LiveNewsBand({
                   <h3 className="font-display mt-2 text-base font-bold leading-snug text-ink group-hover:text-vermilion">
                     {article.title}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-ink-secondary">
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-secondary">
                     {article.text}
                   </p>
                 </div>

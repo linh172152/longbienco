@@ -64,21 +64,21 @@ export function FeaturedProjectsDossier({
             <tbody className="divide-y divide-hairline text-sm">
               {projects.map((project) => (
                 <tr key={project.name} className="transition hover:bg-canvas">
-                  <td className="px-4 py-3.5 align-top">
+                  <td className="px-4 py-4 align-top">
                     <span className="inline-block border border-hairline bg-canvas px-2.5 py-1 font-mono-tech text-xs font-bold text-ink">
                       {project.service}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5 align-top">
-                    <p className="font-display text-[15px] font-bold text-ink">{project.name}</p>
-                    <p className="mt-0.5 text-xs text-ink-secondary">{project.owner}</p>
+                  <td className="px-4 py-4 align-top">
+                    <p className="font-display text-base font-bold text-ink">{project.name}</p>
+                    <p className="mt-1 text-sm text-ink-secondary">{project.owner}</p>
                   </td>
-                  <td className="px-4 py-3.5 align-top text-xs leading-relaxed text-ink-secondary">
+                  <td className="px-4 py-4 align-top text-sm leading-relaxed text-ink-secondary">
                     {project.address}
                   </td>
-                  <td className="px-4 py-3.5 align-top">
-                    <p className="font-mono-tech text-xs font-bold text-ink">{project.scale}</p>
-                    <p className="mt-0.5 text-xs text-ink-muted">{project.method}</p>
+                  <td className="px-4 py-4 align-top">
+                    <p className="font-mono-tech text-sm font-bold text-ink">{project.scale}</p>
+                    <p className="mt-1 text-sm text-ink-secondary">{project.method}</p>
                   </td>
                 </tr>
               ))}
@@ -94,8 +94,8 @@ export function FeaturedProjectsDossier({
                 {project.service}
               </span>
               <h3 className="font-display mt-3 text-base font-bold text-ink">{project.name}</h3>
-              <p className="mt-1 text-xs text-ink-secondary">{project.owner}</p>
-              <dl className="mt-4 grid grid-cols-1 gap-2 border-t border-hairline pt-3 text-xs">
+              <p className="mt-1 text-sm text-ink-secondary">{project.owner}</p>
+              <dl className="mt-4 grid grid-cols-1 gap-2 border-t border-hairline pt-3 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="font-bold text-ink">{labels.colLocation}</dt>
                   <dd className="text-right text-ink-secondary">{project.address}</dd>

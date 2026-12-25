@@ -57,11 +57,11 @@ export function PcccEquipmentCatalog({
                 <h3 className="font-display text-base font-bold text-ink group-hover:text-vermilion">
                   {item.title}
                 </h3>
-                <span className="font-mono-tech text-[11px] text-ink-muted">
+                <span className="font-mono-tech text-xs font-semibold text-ink-muted">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{item.note}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">{item.note}</p>
             </div>
           </button>
         ))}
