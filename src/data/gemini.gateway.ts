@@ -31,13 +31,68 @@ interface GeminiApiResponse {
   readonly error?: { readonly message?: string; readonly code?: number }
 }
 
-const FALLBACK_GEMINI_MODEL = 'gemini-2.0-flash'
+interface GeminiModelsListResponse {
+  readonly models?: readonly {
+    readonly name?: string
+    readonly supportedGenerationMethods?: readonly string[]
+  }[]
+}
+
+const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'] as const
+
+let discoveredFlashModelCache: { readonly model: string; readonly fetchedAt: number } | null = null
+const DISCOVERY_CACHE_TTL_MS = 6 * 60 * 60 * 1000 // 6 hours
+
+async function discoverAvailableFlashModel(apiKey: string): Promise<string | null> {
+  if (
+    discoveredFlashModelCache &&
+    Date.now() - discoveredFlashModelCache.fetchedAt < DISCOVERY_CACHE_TTL_MS
+  ) {
+    return discoveredFlashModelCache.model
+  }
+
+  try {
+    const res = await fetch(EXTERNAL_SERVICES.geminiApiBaseUrl, {
+      method: 'GET',
+      headers: { 'x-goog-api-key': apiKey },
+      signal: AbortSignal.timeout(8000),
+      cache: 'no-store',
+    })
+    if (!res.ok) return null
+
+    const data = (await res.json().catch(() => null)) as GeminiModelsListResponse | null
+    const candidates = (data?.models ?? [])
+      .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
+      .map((m) => (m.name ?? '').replace(/^models\//, ''))
+      .filter((name) => name.startsWith('gemini-') && !name.includes('embedding'))
+
+    // Prefer newest non-lite, non-preview flash model; fall back to any flash or gemini model
+    const flashStable = candidates
+      .filter((name) => name.includes('flash') && !name.includes('lite') && !name.includes('exp'))
+      .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+    const anyFlash = candidates
+      .filter((name) => name.includes('flash'))
+      .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+
+    const chosen = flashStable[0] ?? anyFlash[0] ?? candidates[0] ?? null
+    if (chosen) {
+      discoveredFlashModelCache = { model: chosen, fetchedAt: Date.now() }
+    }
+    return chosen
+  } catch {
+    return null
+  }
+}
 
 async function callGeminiModel(
   model: string,
   apiKey: string,
   input: GeminiGenerateInput,
-): Promise<{ readonly status: number; readonly payload: GeminiApiResponse | null; readonly errorText: string }> {
+): Promise<{
+  readonly status: number
+  readonly payload: GeminiApiResponse | null
+  readonly errorText: string
+}> {
   const endpoint = `${EXTERNAL_SERVICES.geminiApiBaseUrl}/${encodeURIComponent(model)}:generateContent`
   const contents = [
     ...input.history.map((item) => ({
@@ -79,6 +134,14 @@ async function callGeminiModel(
   return { status: response.status, payload, errorText: '' }
 }
 
+function extractReply(payload: GeminiApiResponse | null): string {
+  const parts = payload?.candidates?.[0]?.content?.parts ?? []
+  return parts
+    .map((part) => part.text ?? '')
+    .join('')
+    .trim()
+}
+
 export function createGeminiGateway(): GeminiGateway {
   return {
     async generateReply(input: GeminiGenerateInput): Promise<GeminiGenerateResult> {
@@ -91,18 +154,19 @@ export function createGeminiGateway(): GeminiGateway {
         }
       }
 
-      const primaryModel = env.GEMINI_MODEL
-      const modelsToTry =
-        primaryModel === FALLBACK_GEMINI_MODEL
-          ? [primaryModel]
-          : [primaryModel, FALLBACK_GEMINI_MODEL]
+      const apiKey = env.GEMINI_API_KEY
+      const tried = new Set<string>()
+      const queue = [env.GEMINI_MODEL, ...FALLBACK_MODELS]
 
       let lastDetail = 'Gemini request failed.'
-      for (const model of modelsToTry) {
+      for (const model of queue) {
+        if (tried.has(model)) continue
+        tried.add(model)
+
         try {
-          const result = await callGeminiModel(model, env.GEMINI_API_KEY, input)
-          if (result.status === 404 && model !== FALLBACK_GEMINI_MODEL) {
-            lastDetail = `Model ${model} unavailable (404).`
+          const result = await callGeminiModel(model, apiKey, input)
+          if (result.status === 404) {
+            lastDetail = `Gemini HTTP 404 (${model}): ${result.errorText}`
             continue
           }
           if (!result.payload) {
@@ -112,11 +176,7 @@ export function createGeminiGateway(): GeminiGateway {
               detail: `Gemini HTTP ${result.status}: ${result.errorText}`,
             }
           }
-          const parts = result.payload.candidates?.[0]?.content?.parts ?? []
-          const reply = parts
-            .map((part) => part.text ?? '')
-            .join('')
-            .trim()
+          const reply = extractReply(result.payload)
           if (!reply) {
             return {
               ok: false,
@@ -132,6 +192,21 @@ export function createGeminiGateway(): GeminiGateway {
             code: 'AI_PROVIDER_ERROR',
             detail: lastDetail,
           }
+        }
+      }
+
+      // Dynamic model discovery fallback if all static names returned 404
+      const discovered = await discoverAvailableFlashModel(apiKey)
+      if (discovered && !tried.has(discovered)) {
+        try {
+          const result = await callGeminiModel(discovered, apiKey, input)
+          const reply = extractReply(result.payload)
+          if (result.payload && reply) {
+            return { ok: true, reply, model: discovered }
+          }
+          lastDetail = `Gemini HTTP ${result.status} (${discovered}): ${result.errorText}`
+        } catch (err) {
+          lastDetail = err instanceof Error ? err.message : 'Network error calling Gemini API.'
         }
       }
 

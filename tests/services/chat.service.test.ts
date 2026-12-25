@@ -26,7 +26,7 @@ describe('chat.service — construction-only Gemini assistant', () => {
       generateReply: vi.fn().mockResolvedValue({
         ok: true,
         reply: 'Móng băng phù hợp cho nhà phố 3-4 tầng trên nền đất ổn định.',
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.8-flash',
       }),
     }
 
@@ -40,7 +40,7 @@ describe('chat.service — construction-only Gemini assistant', () => {
     expect(res.body.ok).toBe(true)
     if (res.body.ok) {
       expect(res.body.reply).toContain('Móng băng')
-      expect(res.body.model).toBe('gemini-2.5-flash')
+      expect(res.body.model).toBe('gemini-3.8-flash')
     }
   })
 
