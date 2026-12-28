@@ -3,6 +3,7 @@ import type { GeminiGateway } from '@/data/gemini.gateway'
 import {
   askConstructionAssistant,
   buildConstructionSystemPrompt,
+  cleanAssistantReply,
   resetChatRateLimiter,
 } from '@/services/chat.service'
 import { LIMITS } from '@/shared/constants/limits'
@@ -19,6 +20,18 @@ describe('chat.service — construction-only Gemini assistant', () => {
     expect(prompt).toContain('0903 601 957')
     expect(prompt).toContain('0774 946 497')
     expect(prompt).toContain('STRICT TOPIC BOUNDARY')
+    expect(prompt).toContain('OUTPUT PLAIN TEXT ONLY')
+  })
+
+  it('strips raw Markdown symbols so AI replies look natural and clean', () => {
+    const raw =
+      '### Thông tin vốn điều lệ\nVốn điều lệ của **Công ty TNHH Kiến trúc và Xây dựng Long Biên** là **10 tỷ VNĐ**.\n* Hạng mục `PCCC` và *cơ điện*.'
+    const cleaned = cleanAssistantReply(raw)
+    expect(cleaned).not.toContain('**')
+    expect(cleaned).not.toContain('###')
+    expect(cleaned).not.toContain('`')
+    expect(cleaned).toContain('10 tỷ VNĐ')
+    expect(cleaned).toContain('- Hạng mục PCCC và cơ điện.')
   })
 
   it('returns 200 with model reply when Gemini gateway succeeds', async () => {

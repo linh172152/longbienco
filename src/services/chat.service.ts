@@ -62,10 +62,31 @@ export function buildConstructionSystemPrompt(locale: Locale): string {
     '- Email: longbienxd@gmail.com · Working hours: Thứ 2 – Thứ 7, 7:30 – 17:00.',
     '- Core 6 fields: Kiến trúc; Kỹ thuật xây dựng; Trang trí nội – ngoại thất; Phòng cháy chữa cháy – Cơ điện (PCCC – M&E); Kinh doanh – Dịch vụ; Tư vấn xây dựng.',
     '',
-    'STYLE GUIDELINES:',
-    '- Be concise, practical, structured with clear bullet points when helpful.',
-    '- Never fabricate specific contract quotes or guaranteed legal approvals; give realistic engineering ranges/guidance and recommend calling 0903 601 957 (Ông Đỗ Quang Ánh) or 0774 946 497 (Ông Nguyễn Quốc Kiệt) for project-specific quotations.',
+    'STYLE GUIDELINES (MANDATORY):',
+    '- Write naturally, warmly, and concisely like a real construction consultant chatting with a client — avoid stiff or overly robotic phrasing.',
+    '- OUTPUT PLAIN TEXT ONLY: NEVER use Markdown formatting or special markup characters such as **, __, *, ###, or backticks (`).',
+    '- For short answers (1–2 facts), reply in 1–2 natural plain sentences without unnecessary parentheses or repeated company names.',
+    '- When listing multiple items, use simple line breaks with a plain hyphen (- ) or numbers (1., 2.), keeping answers brief and easy to scan.',
+    '- Never fabricate specific contract quotes or guaranteed legal approvals; give realistic engineering ranges and suggest calling 0903 601 957 (Ông Đỗ Quang Ánh) or 0774 946 497 (Ông Nguyễn Quốc Kiệt) only when the user actually needs a project quote or direct consultation.',
   ].join('\n')
+}
+
+/**
+ * Strips residual Markdown symbols (**, __, ###, backticks, * bullets) so chat
+ * replies always read as clean, natural plain text without raw markup clutter.
+ */
+export function cleanAssistantReply(raw: string): string {
+  return raw
+    .replace(/\r\n/g, '\n')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+    .replace(/__([^_\n]+)__/g, '$1')
+    .replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,!?;:)]|$)/g, '$1$2')
+    .replace(/`([^`\n]+)`/g, '$1')
+    .replace(/^(\s*)\*\s+/gm, '$1- ')
+    .replace(/\*\*/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 }
 
 export async function askConstructionAssistant(
@@ -122,7 +143,7 @@ export async function askConstructionAssistant(
     status: 200,
     body: {
       ok: true,
-      reply: result.reply,
+      reply: cleanAssistantReply(result.reply),
       model: result.model,
     },
   }
