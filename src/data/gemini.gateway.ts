@@ -130,8 +130,8 @@ async function callGeminiModel(
       },
       contents,
       generationConfig: {
-        temperature: 0.35,
-        maxOutputTokens: 750,
+        temperature: 0.3,
+        maxOutputTokens: 380,
       },
     }),
     signal: AbortSignal.timeout(LIMITS.chatTimeoutMs),

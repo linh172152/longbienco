@@ -21,6 +21,8 @@ describe('chat.service — construction-only Gemini assistant', () => {
     expect(prompt).toContain('0774 946 497')
     expect(prompt).toContain('STRICT TOPIC BOUNDARY')
     expect(prompt).toContain('OUTPUT PLAIN TEXT ONLY')
+    expect(prompt).toContain('Answer ONLY what the user asked')
+    expect(prompt).toContain('Green Plaza')
   })
 
   it('strips raw Markdown symbols so AI replies look natural and clean', () => {
