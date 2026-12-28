@@ -68,7 +68,7 @@ export function FloatingSupportDrawer({
         <div
           role="dialog"
           aria-label={labels.title}
-          className="w-[330px] max-w-[calc(100vw-2rem)] border border-hairline-dark bg-surface shadow-[0_24px_48px_-16px_rgba(24,34,50,0.4)]"
+          className="w-[330px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-hairline-dark bg-surface shadow-[0_24px_48px_-16px_rgba(24,34,50,0.4)]"
         >
           <div className="flex items-start justify-between gap-3 border-b-2 border-vermilion bg-obsidian px-5 py-4 text-on-dark">
             <div>
@@ -122,22 +122,22 @@ export function FloatingSupportDrawer({
         </div>
       )}
 
-      {/* Horizontal Floating Action Dock: AI Assistant left, Direct Support right (aligned under seasonal tree) */}
-      <div className="flex max-w-[calc(100vw-1.5rem)] items-center gap-2 sm:gap-2.5">
+      {/* Compact Horizontal Floating Action Dock: Slim Robot AI Icon left + Concise Support button right */}
+      <div className="flex max-w-[calc(100vw-1.5rem)] items-center gap-2">
         <button
           ref={aiTriggerRef}
           type="button"
+          title={aiLabels.buttonLabel}
           aria-expanded={isAiOpen}
           aria-label={isAiOpen ? aiLabels.closeAria : aiLabels.openAria}
           onClick={() => setActivePanel((prev) => (prev === 'ai' ? 'none' : 'ai'))}
-          className={`group inline-flex min-h-11 items-center gap-1.5 border px-3 py-2.5 text-[11px] font-bold tracking-[0.03em] uppercase shadow-[0_14px_30px_-10px_rgba(24,34,50,0.45)] transition sm:min-h-12 sm:gap-2 sm:px-4 sm:py-3 sm:text-xs sm:tracking-[0.04em] cursor-pointer ${
+          className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border shadow-[0_14px_30px_-10px_rgba(24,34,50,0.45)] transition cursor-pointer ${
             isAiOpen
               ? 'border-obsidian bg-obsidian text-on-dark'
-              : 'border-vermilion bg-vermilion text-surface hover:bg-vermilion-hover hover:border-vermilion-hover'
+              : 'border-vermilion bg-vermilion text-surface hover:border-vermilion-hover hover:bg-vermilion-hover'
           }`}
         >
-          <Icon name={isAiOpen ? 'close' : 'sparkles'} className="h-4 w-4 shrink-0" />
-          <span className="whitespace-nowrap">{aiLabels.buttonLabel}</span>
+          <Icon name={isAiOpen ? 'close' : 'bot'} className="h-5 w-5" />
         </button>
 
         <button
@@ -146,7 +146,7 @@ export function FloatingSupportDrawer({
           aria-expanded={isSupportOpen}
           aria-label={isSupportOpen ? labels.closeAria : labels.openAria}
           onClick={() => setActivePanel((prev) => (prev === 'support' ? 'none' : 'support'))}
-          className="group inline-flex min-h-11 items-center gap-1.5 border border-hairline-dark bg-obsidian px-3 py-2.5 text-[11px] font-bold tracking-[0.03em] text-on-dark uppercase shadow-[0_14px_30px_-10px_rgba(24,34,50,0.5)] transition hover:border-vermilion hover:bg-vermilion sm:min-h-12 sm:gap-2 sm:px-5 sm:py-3 sm:text-xs sm:tracking-[0.04em] cursor-pointer"
+          className="group inline-flex h-12 items-center gap-2 rounded-xl border border-hairline-dark bg-obsidian px-4 text-xs font-bold tracking-[0.04em] text-on-dark uppercase shadow-[0_14px_30px_-10px_rgba(24,34,50,0.5)] transition hover:border-vermilion hover:bg-vermilion cursor-pointer"
         >
           <Icon
             name={isSupportOpen ? 'close' : 'phone'}

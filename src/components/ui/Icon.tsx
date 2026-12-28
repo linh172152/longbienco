@@ -27,6 +27,7 @@ export type IconName =
   | 'shield'
   | 'sparkles'
   | 'send'
+  | 'bot'
 
 interface IconProps {
   name: IconName
@@ -242,6 +243,17 @@ export function Icon({ name, className = 'h-4 w-4' }: IconProps) {
         <svg viewBox="0 0 24 24" {...base}>
           <path d="m22 2-7 20-4-9-9-4Z" />
           <path d="M22 2 11 13" />
+        </svg>
+      )
+    case 'bot':
+      return (
+        <svg viewBox="0 0 24 24" {...base}>
+          <path d="M12 8V4H8" />
+          <rect width="16" height="12" x="4" y="8" rx="2" />
+          <path d="M2 14h2" />
+          <path d="M20 14h2" />
+          <path d="M15 13v2" />
+          <path d="M9 13v2" />
         </svg>
       )
   }
