@@ -169,6 +169,10 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
     return pathname === href || pathname.startsWith(`${href}/`)
   }
 
+  const contactHref = localePath(locale, ROUTES.contact)
+  const primaryNavItems = navigation.filter((item) => item.href !== contactHref)
+  const isContactActive = isActiveRoute(contactHref)
+
   return (
     <header
       ref={headerRef}
@@ -200,12 +204,12 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
           </div>
         </Link>
 
-        {/* Desktop Primary Nav — Spacious, Executive Legibility */}
+        {/* Desktop Primary Nav — 5 Core Sections (Contact is the dedicated CTA on the right) */}
         <nav
           aria-label={labels.mainMenuAria}
-          className="hidden items-center gap-1 lg:flex xl:gap-1.5"
+          className="hidden items-center gap-0.5 lg:flex xl:gap-1.5"
         >
-          {navigation.map((item) => {
+          {primaryNavItems.map((item) => {
             const active = isActiveRoute(item.href)
             const hasChildren = Boolean(item.children?.length)
             const isOpen = openMegaHref === item.href
@@ -220,7 +224,7 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
                     prefetchUrl(item.href)
                   }}
                   onFocus={() => prefetchUrl(item.href)}
-                  className={`relative whitespace-nowrap px-3.5 py-2.5 text-[15.5px] font-bold transition xl:px-4 xl:text-[16.5px] ${
+                  className={`relative whitespace-nowrap px-2.5 py-2.5 text-[14.5px] font-bold transition xl:px-3.5 xl:text-[16px] ${
                     active
                       ? 'bg-obsidian text-on-dark'
                       : 'text-ink hover:bg-recessed'
@@ -249,7 +253,7 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
                     item.children?.forEach((child) => prefetchUrl(child.href))
                   }}
                   onClick={() => handleToggleMegaByClick(item.href)}
-                  className={`relative inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 text-[15.5px] font-bold transition cursor-pointer xl:px-4 xl:text-[16.5px] ${
+                  className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2.5 text-[14.5px] font-bold transition cursor-pointer xl:gap-1.5 xl:px-3.5 xl:text-[16px] ${
                     active || isOpen
                       ? 'bg-obsidian text-on-dark'
                       : 'text-ink hover:bg-recessed'
@@ -275,14 +279,30 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
           })}
         </nav>
 
-        {/* Desktop Primary CTA & Mobile Trigger */}
+        {/* Desktop Primary Contact CTA & Mobile Trigger */}
         <div className="flex shrink-0 items-center gap-3">
           <Link
-            href={localePath(locale, ROUTES.contact)}
-            className="hidden min-h-11 items-center gap-2 whitespace-nowrap bg-vermilion px-4 py-2.5 text-sm font-semibold text-surface transition hover:bg-vermilion-hover 2xl:inline-flex"
+            href={contactHref}
+            aria-current={isContactActive ? 'page' : undefined}
+            onMouseEnter={() => {
+              setOpenMegaHref(null)
+              prefetchUrl(contactHref)
+            }}
+            onFocus={() => prefetchUrl(contactHref)}
+            className={`relative hidden min-h-11 items-center gap-2 whitespace-nowrap px-3.5 py-2.5 text-sm font-bold transition lg:inline-flex xl:px-4 ${
+              isContactActive
+                ? 'bg-obsidian text-on-dark'
+                : 'bg-vermilion text-surface hover:bg-vermilion-hover'
+            }`}
           >
             <span>{labels.requestConsultCta}</span>
-            <Icon name="arrowUpRight" className="h-4 w-4" />
+            <Icon
+              name="arrowUpRight"
+              className={`h-4 w-4 ${isContactActive ? 'text-vermilion' : ''}`}
+            />
+            {isContactActive && (
+              <span className="absolute inset-x-0 bottom-0 h-[3px] bg-vermilion" aria-hidden="true" />
+            )}
           </Link>
 
           <button
@@ -375,7 +395,7 @@ export function MegaHeader({ locale, company, navigation, labels }: MegaHeaderPr
           className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-120px)] overflow-y-auto border-b border-hairline bg-surface shadow-[0_24px_48px_-16px_rgba(14,17,22,0.3)] lg:hidden"
         >
           <ul className="divide-y divide-hairline px-5 py-3">
-            {navigation.map((item) => {
+            {primaryNavItems.map((item) => {
               const hasChildren = Boolean(item.children?.length)
               const expanded = expandedMobileGroup === item.href
               const active = isActiveRoute(item.href)
