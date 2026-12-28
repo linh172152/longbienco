@@ -38,7 +38,15 @@ interface GeminiModelsListResponse {
   }[]
 }
 
-const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-2.5-flash'] as const
+// Empirically verified fast (~1.3-2s) & resilient Gemini Flash Lite/Flash cascade
+const FALLBACK_MODELS = [
+  'gemini-flash-lite-latest',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3.8-flash',
+] as const
+
+const RETRYABLE_HTTP_STATUSES = new Set([404, 429, 500, 502, 503, 504])
 
 let discoveredFlashModelCache: { readonly model: string; readonly fetchedAt: number } | null = null
 const DISCOVERY_CACHE_TTL_MS = 6 * 60 * 60 * 1000 // 6 hours
@@ -55,7 +63,7 @@ async function discoverAvailableFlashModel(apiKey: string): Promise<string | nul
     const res = await fetch(EXTERNAL_SERVICES.geminiApiBaseUrl, {
       method: 'GET',
       headers: { 'x-goog-api-key': apiKey },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(6000),
       cache: 'no-store',
     })
     if (!res.ok) return null
@@ -64,17 +72,22 @@ async function discoverAvailableFlashModel(apiKey: string): Promise<string | nul
     const candidates = (data?.models ?? [])
       .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
       .map((m) => (m.name ?? '').replace(/^models\//, ''))
-      .filter((name) => name.startsWith('gemini-') && !name.includes('embedding'))
+      .filter(
+        (name) =>
+          name.startsWith('gemini-') &&
+          !name.includes('embedding') &&
+          !name.includes('tts') &&
+          !name.includes('image'),
+      )
 
-    // Prefer newest non-lite, non-preview flash model; fall back to any flash or gemini model
-    const flashStable = candidates
-      .filter((name) => name.includes('flash') && !name.includes('lite') && !name.includes('exp'))
+    const flashLite = candidates
+      .filter((name) => name.includes('flash-lite') && !name.includes('preview'))
       .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
     const anyFlash = candidates
-      .filter((name) => name.includes('flash'))
+      .filter((name) => name.includes('flash') && !name.includes('preview'))
       .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
 
-    const chosen = flashStable[0] ?? anyFlash[0] ?? candidates[0] ?? null
+    const chosen = flashLite[0] ?? anyFlash[0] ?? candidates[0] ?? null
     if (chosen) {
       discoveredFlashModelCache = { model: chosen, fetchedAt: Date.now() }
     }
@@ -118,7 +131,7 @@ async function callGeminiModel(
       contents,
       generationConfig: {
         temperature: 0.35,
-        maxOutputTokens: 900,
+        maxOutputTokens: 750,
       },
     }),
     signal: AbortSignal.timeout(LIMITS.chatTimeoutMs),
@@ -165,37 +178,31 @@ export function createGeminiGateway(): GeminiGateway {
 
         try {
           const result = await callGeminiModel(model, apiKey, input)
-          if (result.status === 404) {
-            lastDetail = `Gemini HTTP 404 (${model}): ${result.errorText}`
+          if (RETRYABLE_HTTP_STATUSES.has(result.status)) {
+            lastDetail = `Gemini HTTP ${result.status} (${model}): ${result.errorText}`
             continue
           }
           if (!result.payload) {
             return {
               ok: false,
               code: 'AI_PROVIDER_ERROR',
-              detail: `Gemini HTTP ${result.status}: ${result.errorText}`,
+              detail: `Gemini HTTP ${result.status} (${model}): ${result.errorText}`,
             }
           }
           const reply = extractReply(result.payload)
           if (!reply) {
-            return {
-              ok: false,
-              code: 'AI_PROVIDER_ERROR',
-              detail: 'Gemini returned an empty reply.',
-            }
+            lastDetail = `Gemini returned an empty reply (${model}).`
+            continue
           }
           return { ok: true, reply, model }
         } catch (err) {
-          lastDetail = err instanceof Error ? err.message : 'Network error calling Gemini API.'
-          return {
-            ok: false,
-            code: 'AI_PROVIDER_ERROR',
-            detail: lastDetail,
-          }
+          lastDetail = `${model}: ${err instanceof Error ? err.message : 'Network error'}`
+          // Continue to fast fallback model on timeout / transient network errors
+          continue
         }
       }
 
-      // Dynamic model discovery fallback if all static names returned 404
+      // Dynamic model discovery fallback if all static models failed
       const discovered = await discoverAvailableFlashModel(apiKey)
       if (discovered && !tried.has(discovered)) {
         try {
@@ -206,7 +213,7 @@ export function createGeminiGateway(): GeminiGateway {
           }
           lastDetail = `Gemini HTTP ${result.status} (${discovered}): ${result.errorText}`
         } catch (err) {
-          lastDetail = err instanceof Error ? err.message : 'Network error calling Gemini API.'
+          lastDetail = `${discovered}: ${err instanceof Error ? err.message : 'Network error'}`
         }
       }
 

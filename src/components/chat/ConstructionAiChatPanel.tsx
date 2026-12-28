@@ -115,9 +115,11 @@ export function ConstructionAiChatPanel({
             <p className="font-display truncate text-sm font-bold text-on-dark">{labels.title}</p>
           </div>
           <p className="mt-0.5 text-[11px] font-medium text-on-dark-muted">{labels.subtitle}</p>
-          <span className="mt-1.5 inline-block rounded-md border border-on-dark/25 bg-graphite px-2 py-0.5 font-mono-tech text-[10px] font-bold tracking-wider text-on-dark uppercase">
-            {labels.scopeBadge}
-          </span>
+          {labels.scopeBadge && (
+            <span className="mt-1.5 inline-block rounded-md border border-on-dark/25 bg-graphite px-2 py-0.5 font-mono-tech text-[10px] font-bold tracking-wider text-on-dark uppercase">
+              {labels.scopeBadge}
+            </span>
+          )}
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
@@ -239,7 +241,9 @@ export function ConstructionAiChatPanel({
             <Icon name="send" className="h-4 w-4" />
           </button>
         </div>
-        <p className="mt-1.5 text-[11px] leading-snug text-ink-muted">{labels.disclaimer}</p>
+        {labels.disclaimer && (
+          <p className="mt-1.5 text-[11px] leading-snug text-ink-muted">{labels.disclaimer}</p>
+        )}
       </form>
     </div>
   )

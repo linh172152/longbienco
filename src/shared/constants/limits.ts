@@ -12,7 +12,7 @@ export const LIMITS = {
   chatMaxRequests: 25,
   chatMaxMessageLength: 1000,
   chatMaxHistoryMessages: 10,
-  chatTimeoutMs: 25000,
+  chatTimeoutMs: 11000,
   rateStoreMaxEntries: 500,
 
   galleryMaxUploadBytes: 5 * 1024 * 1024, // 5MB

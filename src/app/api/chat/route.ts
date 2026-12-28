@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { askConstructionAssistant } from '@/services/chat.service'
 import { chatPayloadSchema } from '@/shared/schemas/chat.schema'
 
+export const maxDuration = 30
+
 function extractClientIp(request: NextRequest): string {
   const forwarded = request.headers.get('x-forwarded-for')
   if (forwarded) return forwarded.split(',')[0].trim()

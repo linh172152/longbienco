@@ -43,7 +43,7 @@ const serverEnvSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: optionalTrimmedString,
   SUPABASE_GALLERY_BUCKET: optionalTrimmedString.default('gallery'),
   GEMINI_API_KEY: optionalTrimmedString,
-  GEMINI_MODEL: optionalTrimmedString.default('gemini-3.8-flash'),
+  GEMINI_MODEL: optionalTrimmedString.default('gemini-flash-lite-latest'),
 })
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>
